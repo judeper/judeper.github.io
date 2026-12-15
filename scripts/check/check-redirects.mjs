@@ -28,23 +28,38 @@ for (const sample of [sampleWithHash, sampleWithoutHash].filter(Boolean)) {
   }
 }
 
-// Verify currently active destination base routes exist in dist/ for retired & roadmap dispositions
+// Verify 100% of ALL inventory.csv destinations (and any #fragment anchors) exist in dist/
 if (fs.existsSync(DIST_DIR)) {
-  const activeDispositions = new Set(['retire-out-of-scope', 'retire-offline-stub', 'retire-scope-notice', 'defer-phase-3']);
-  const checkedRoutes = new Set();
+  const checkedRoutes = new Map();
   for (const entry of entries) {
-    if (!activeDispositions.has(entry.disposition)) continue;
-    const baseRoute = entry.dest.split('#')[0].split('?')[0];
-    if (checkedRoutes.has(baseRoute)) continue;
-    checkedRoutes.add(baseRoute);
-    const cleanRel = baseRoute.replace(/^\/|\/$/g, '');
-    const distHtml = cleanRel ? path.join(DIST_DIR, ...cleanRel.split('/'), 'index.html') : path.join(DIST_DIR, 'index.html');
-    if (!fs.existsSync(distHtml)) {
+    const [baseWithQuery, fragment] = entry.dest.split('#');
+    const baseRoute = baseWithQuery.split('?')[0];
+    let htmlContent = checkedRoutes.get(baseRoute);
+    if (htmlContent === undefined) {
+      const cleanRel = baseRoute.replace(/^\/|\/$/g, '');
+      const distHtml = cleanRel ? path.join(DIST_DIR, ...cleanRel.split('/'), 'index.html') : path.join(DIST_DIR, 'index.html');
+      if (!fs.existsSync(distHtml)) {
+        checkedRoutes.set(baseRoute, null);
+        htmlContent = null;
+      } else {
+        htmlContent = fs.readFileSync(distHtml, 'utf8');
+        checkedRoutes.set(baseRoute, htmlContent);
+      }
+    }
+    if (htmlContent === null) {
       failures.push({
         target: `${entry.lineRef} (${entry.oldPath} -> ${entry.dest})`,
-        evidence: `Active disposition "${entry.disposition}" targets base route "${baseRoute}" which does not exist in dist/.`,
+        evidence: `Disposition "${entry.disposition}" targets base route "${baseRoute}" which does not exist in dist/.`,
         rerun: 'npm run check:redirects',
       });
+    } else if (fragment) {
+      if (!htmlContent.includes(`id="${fragment}"`) && !htmlContent.includes(`id='${fragment}'`)) {
+        failures.push({
+          target: `${entry.lineRef} (${entry.oldPath} -> ${entry.dest})`,
+          evidence: `Target route "${baseRoute}" is missing fragment anchor id="${fragment}" in dist/.`,
+          rerun: 'npm run check:redirects',
+        });
+      }
     }
   }
 }
@@ -53,5 +68,5 @@ const mixedCaseCount = entries.filter((e) => e.oldPath.toLowerCase() !== e.oldPa
 reportAndExit(
   'redirects',
   failures,
-  `validated ${entries.length} inventory.csv rows (${mixedCaseCount} mixed-case Linux aliases; 0 case-fold collisions; active retired/roadmap routes exist in dist/).`,
+  `validated ${entries.length} inventory.csv rows (${mixedCaseCount} mixed-case Linux aliases; 0 case-fold collisions; 100% of destinations and anchors exist in dist/).`,
 );
