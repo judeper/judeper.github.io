@@ -34,9 +34,9 @@ Executed interactively in a dedicated synthetic GA commercial tenant on `pwsh 7.
 |---|---|---|
 | `SubscribedSkuCount` | `20` | Graph v1.0 `/subscribedSkus` |
 | `LicensedUsersSampled` | `50/75` (Disabled users holding licenses: `0`) | Graph v1.0 `/users` (`$top=100`; aggregate counts only) |
-| `EntraAccessReviewDefinitions` | `0` (`unavailable-or-unlicensed`: HTTP 403 `Forbidden` when `AccessReview.Read.All` scope or Entra ID Governance licensing is absent) | Graph v1.0 `/identityGovernance/accessReviews/definitions` |
+| `EntraAccessReviewDefinitions` | `0` (`observed`) | Graph v1.0 `/identityGovernance/accessReviews/definitions` |
 
-- **Sanitized output SHA-256 (`sanitized-output.json`):** `1ec01c09ab1fa1e2d1f36b3b9f2e2fde4f121bb7e07a7f6e5c984412ee2e9179`
+- **Sanitized output SHA-256 (`sanitized-output.json`):** `6b4cd7bd5a27caab82df9b5cd95977252d9fd04533b3a22bdfc55182aaae881d`
 - **Tenant/PII redaction check:** `0` tenant IDs, `.onmicrosoft.com` domains, or UPNs in sanitized output.
 
 ## Running the Script

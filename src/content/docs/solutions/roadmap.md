@@ -35,24 +35,24 @@ All technical solutions published under Project Trailwright require synthetic GA
 Each item below is triaged as `defer-phase-3` pending dependency locking, PowerShell hardening, and synthetic GA lab execution:
 
 - <span id="action-confirmation-auditor">`action-confirmation-auditor`</span>
-- <span id="agent-365-lifecycle-governance">`agent-365-lifecycle-governance`</span>
-- <span id="agent-communication-restriction-detector">`agent-communication-restriction-detector`</span>
+- <span id="agent-365-lifecycle-governance">**[Agent 365 Lifecycle Governance](/solutions/agent-365-lifecycle-governance/)** (`agent-365-lifecycle-governance`)</span> *(Lab-tested 2026-12-15, Wave 3.3)*
+- <span id="agent-communication-restriction-detector">**[Agent Communication Restriction Detector](/solutions/agent-communication-restriction-detector/)** (`agent-communication-restriction-detector`)</span> *(Lab-tested 2026-12-15, Wave 3.3)*
 - <span id="agent-cost-reporting">`agent-cost-reporting`</span>
 - <span id="agent-eligibility-gateway">`agent-eligibility-gateway`</span>
 - <span id="agent-intake">`agent-intake`</span>
 - <span id="agent-knowledge-source-scanner">`agent-knowledge-source-scanner`</span>
 - <span id="agent-observability-foundation">`agent-observability-foundation`</span>
 - <span id="agent-registry-automation">`agent-registry-automation`</span>
-- <span id="agent-sharing-access-restriction-detector">`agent-sharing-access-restriction-detector`</span> *(consolidates legacy `unrestricted-agent-sharing-detector`)*
+- <span id="agent-sharing-access-restriction-detector">**[Agent Sharing & Access Restriction Detector](/solutions/agent-sharing-access-restriction-detector/)** (`agent-sharing-access-restriction-detector`)</span> *(Lab-tested 2026-12-15, Wave 3.3; consolidates legacy `unrestricted-agent-sharing-detector`)*
 - <span id="coi-testing">`coi-testing`</span>
 - <span id="compliance-dashboard">`compliance-dashboard`</span>
 - <span id="content-moderation-monitor">`content-moderation-monitor`</span>
 - <span id="copilot-agent-inventory">**[Copilot Agent Inventory](/solutions/copilot-agent-inventory/)** (`copilot-agent-inventory`)</span> *(Lab-tested 2026-12-15, Wave 3.2)*
 - <span id="copilot-billing-governance">`copilot-billing-governance`</span>
 - <span id="copilot-studio-analytics">`copilot-studio-analytics`</span>
-- <span id="credential-oversharing-detector">`credential-oversharing-detector`</span>
+- <span id="credential-oversharing-detector">**[Credential Oversharing Detector](/solutions/credential-oversharing-detector/)** (`credential-oversharing-detector`)</span> *(Lab-tested 2026-12-15, Wave 3.3)*
 - <span id="cross-solution-integration">`cross-solution-integration`</span>
-- <span id="cross-tenant-external-sharing-governance">`cross-tenant-external-sharing-governance`</span>
+- <span id="cross-tenant-external-sharing-governance">**[Cross-Tenant External Sharing Governance](/solutions/cross-tenant-external-sharing-governance/)** (`cross-tenant-external-sharing-governance`)</span> *(Lab-tested 2026-12-15, Wave 3.3)*
 - <span id="deny-event-correlation-report">`deny-event-correlation-report`</span>
 - <span id="dr-testing-framework">`dr-testing-framework`</span>
 - <span id="early-release-validation">`early-release-validation`</span>
@@ -62,15 +62,15 @@ Each item below is triaged as `defer-phase-3` pending dependency locking, PowerS
 - <span id="generative-ai-config-auditor">`generative-ai-config-auditor`</span>
 - <span id="hallucination-tracker">`hallucination-tracker`</span>
 - <span id="hitl-workflow-governance">`hitl-workflow-governance`</span>
-- <span id="inactivity-timeout-enforcement">`inactivity-timeout-enforcement`</span>
-- <span id="message-center-monitor">`message-center-monitor`</span>
+- <span id="inactivity-timeout-enforcement">**[Inactivity Timeout Enforcement (Audit)](/solutions/inactivity-timeout-enforcement/)** (`inactivity-timeout-enforcement`)</span> *(Lab-tested 2026-12-15, Wave 3.3)*
+- <span id="message-center-monitor">**[Message Center Monitor](/solutions/message-center-monitor/)** (`message-center-monitor`)</span> *(Lab-tested 2026-12-15, Wave 3.3)*
 - <span id="mime-type-restrictions">`mime-type-restrictions`</span>
 - <span id="model-risk-management-automation">`model-risk-management-automation`</span>
 - <span id="pipeline-governance-cleanup">`pipeline-governance-cleanup`</span>
 - <span id="rag-source-validator">`rag-source-validator`</span>
 - <span id="scope-drift-monitor">`scope-drift-monitor`</span>
 - <span id="segregation-detector">`segregation-detector`</span>
-- <span id="session-security-configurator">`session-security-configurator`</span>
+- <span id="session-security-configurator">**[Session Security Configurator (Audit)](/solutions/session-security-configurator/)** (`session-security-configurator`)</span> *(Lab-tested 2026-12-15, Wave 3.3)*
 - <span id="work-iq-usage-detection">`work-iq-usage-detection`</span>
 
 ## Retired Legacy `FSI-CopilotGov-Solutions` Offline Stubs (23)

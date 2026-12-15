@@ -32,11 +32,11 @@ Executed interactively in a dedicated synthetic GA commercial tenant on `pwsh 7.
 
 | Check | Observed | Source |
 |---|---|---|
-| `DeviceConfigurationProfiles` | `0` (`unavailable-or-scope-missing`: HTTP 403 `Forbidden` under reused session without `DeviceManagementConfiguration.Read.All`) | Graph v1.0 `/deviceManagement/deviceConfigurations` |
-| `AppProtectionMamPolicies` | `0` (`unavailable-or-scope-missing`: HTTP 403 `Forbidden` under reused session without `DeviceManagementApps.Read.All`) | Graph v1.0 `/deviceAppManagement/managedAppPolicies` |
-| `IntunePolicyQueryStatus` | `scope-or-license-bounded` | Graceful boundary detection verified live |
+| `DeviceConfigurationProfiles` | `1` (`Edge/Cowork-named: 0`; `observed`) | Graph v1.0 `/deviceManagement/deviceConfigurations` |
+| `AppProtectionMamPolicies` | `0` (`observed`) | Graph v1.0 `/deviceAppManagement/managedAppPolicies` |
+| `IntunePolicyQueryStatus` | `observed` | Graph v1.0 `deviceManagement` & `deviceAppManagement` |
 
-- **Sanitized output SHA-256 (`sanitized-output.json`):** `90179a17b43b018d60e88156aff3bc5df3852bfd903be961da9207614765960a`
+- **Sanitized output SHA-256 (`sanitized-output.json`):** `603b3942e934c1357820e1ad4854e123662db90e547c2e90a36482d8517ff689`
 - **Tenant/PII redaction check:** `0` tenant IDs, `.onmicrosoft.com` domains, or UPNs in sanitized output.
 
 ## Running the Script
