@@ -1,0 +1,16 @@
+# Dependencies & Astro build artifacts
+node_modules/
+dist/
+.astro/
+
+# Secrets & local environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Local scratch & OS artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

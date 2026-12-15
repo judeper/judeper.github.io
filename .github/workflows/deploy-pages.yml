@@ -1,0 +1,59 @@
+name: Deploy Project Trailwright to GitHub Pages
+
+# Manual owner-initiated deploy ONLY (no push-to-deploy trigger).
+# Jude deploys the exact reviewed commit SHA after running `npm run check`.
+on:
+  workflow_dispatch:
+    inputs:
+      generate_redirects:
+        description: "Generate legacy redirect stubs + Linux lowercase aliases into dist/ after Pagefind & sitemap"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout reviewed commit
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run full deterministic verification suite (includes astro build + Pagefind + sitemap)
+        run: npm run check
+
+      - name: Generate canonical redirect stubs + Linux lowercase aliases (post-Pagefind, post-sitemap)
+        if: ${{ inputs.generate_redirects }}
+        run: node scripts/generate-redirects.mjs --write --lowercase-aliases
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

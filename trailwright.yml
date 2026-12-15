@@ -1,0 +1,155 @@
+# Trailwright v3.5 — Canonical Repository Control Configuration
+# Single source of truth for governed surfaces, product naming, legal status enums,
+# prohibited assurance phrases, model-family separation, and hard no-contact rules.
+
+version: "3.5"
+evidence_cutoff: "2026-12-13"
+site_url: "https://judeper.github.io"
+owner: "judeper"
+private_checker_root: "C:\\dev\\trailwright-checker"
+
+governed_surfaces:
+  - id: microsoft-365-copilot
+    display_name: "Microsoft 365 Copilot"
+    section: workplace
+  - id: microsoft-365-copilot-cowork
+    display_name: "Microsoft 365 Copilot Cowork"
+    section: workplace
+    note: "Microsoft describes Cowork as part of Microsoft 365 Copilot."
+  - id: copilot-studio-agents
+    display_name: "Copilot Studio Agents"
+    section: agents
+  - id: microsoft-agent-365
+    display_name: "Microsoft Agent 365"
+    section: agents
+
+excluded_surfaces:
+  destination: "/retired/#out-of-scope"
+  items:
+    - "Azure AI Foundry / Microsoft Foundry agents and custom model hosting"
+    - "Power BI / Microsoft Fabric Copilot and Data Agents"
+    - "Dynamics 365, Security Copilot, and GitHub Copilot standalone vertical agents"
+    - "Standalone general Azure CSPM unrelated to the four governed surfaces"
+    - "GCC, GCC High, and DoD sovereign clouds"
+    - "Non-US laws and non-US financial regulators"
+
+supporting_azure_services:
+  azure_dependency_values:
+    - saas-only
+    - microsoft-managed
+    - azure-supporting-service
+  necessity_values:
+    - required
+    - optional-pattern
+
+regulatory_classification:
+  obligation_tiers:
+    - legally-required
+    - supervisory-guidance
+    - trailwright-implementation-choice
+  legal_status_values:
+    - statute
+    - binding-rule
+    - supervisory-guidance
+    - examiner-resource
+    - proposal
+    - model-bulletin-state-adoption
+    - withdrawn-guidance
+    - rfi
+    - informational
+  deadline_formula_fields:
+    - who
+    - notifies_whom
+    - trigger
+    - deadline
+
+controlled_product_names:
+  canonical:
+    - "Microsoft 365"
+    - "Microsoft 365 Copilot"
+    - "Microsoft 365 Copilot Cowork"
+    - "Copilot Studio"
+    - "Microsoft Agent 365"
+  disallowed_prose_abbreviations:
+    - pattern: "\\bM365\\b"
+      replacement: "Microsoft 365"
+      exemptions:
+        - "inline code spans and fenced code blocks"
+        - "URLs, CLI switches, and literal code identifiers"
+        - "exact verbatim third-party source titles"
+
+prohibited_assurance_phrases:
+  - "ensures compliance"
+  - "guarantees compliance"
+  - "satisfies Rule 3110"
+  - "satisfies FINRA"
+  - "achieves compliance"
+  - "certifies compliance"
+  - "fulfills regulatory requirements"
+  - "100% compliant"
+  - "guarantees overall safety"
+  - "zero per-user privacy boundary"
+  - "60.7% of all legacy claims"
+  - "no observability"
+
+no_contact_policy:
+  blocked_domains:
+    - "finra.org"
+  blocked_url_substrings:
+    - "finra.org"
+  rel_1_finra_mode: "notice-only"
+  rel_1_finra_approved_notice: >-
+    Project Trailwright does not access, link to, quote, paraphrase, or evaluate compliance with
+    FINRA rules or finra.org content. Broker-dealer firms subject to FINRA oversight must consult
+    official FINRA publications and qualified legal or compliance counsel directly.
+
+model_families:
+  anthropic:
+    - "claude-sonnet-5.5"
+    - "claude-sonnet-5"
+    - "claude-haiku-5.5"
+    - "claude-haiku-4.5"
+  openai:
+    - "gpt-5.6-sol"
+    - "gpt-5.6-luna"
+    - "gpt-5.3-codex"
+    - "gpt-6-sol"
+    - "gpt-6-luna"
+  google:
+    - "gemini-4-neon"
+    - "gemini-4-carbon"
+    - "gemini-4-hydrogen"
+
+checker_policy:
+  prompt_version: "tw-checker-v1.1"
+  disallowed_checker_models:
+    - "claude-haiku-4.5"
+    - "claude-haiku-5.5"
+  prose_worker_allowed_tools:
+    - "view"
+    - "create"
+    - "edit"
+    - "apply_patch"
+    - "grep"
+    - "rg"
+    - "glob"
+  checker_allowed_tools:
+    - "view"
+
+notices:
+  footer_required_substrings:
+    - "Unofficial community project"
+    - "Microsoft"
+    - "MIT"
+    - "informational only"
+    - "not lawyers"
+  shot_01:
+    permission_text: "Used with permission from Microsoft."
+    mit_carveout: >-
+      Microsoft product screenshots are not licensed under this repository's MIT License;
+      use is subject to Microsoft's applicable permission and trademark terms.
+    allowed_extensions:
+      - ".png"
+      - ".jpg"
+      - ".jpeg"
+      - ".webp"

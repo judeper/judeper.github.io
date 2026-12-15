@@ -1,0 +1,123 @@
+---
+const title = '404 — Page Not Found | Project Trailwright';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <style>
+      :root {
+        --tw-bg: #ffffff;
+        --tw-fg: #182026;
+        --tw-muted: #435361;
+        --tw-accent: #0E6E63;
+        --tw-ocean: #0B6A77;
+        --tw-caution: #9A4A17;
+        --tw-surface: #F3F8F7;
+        --tw-border: #C7DCDA;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --tw-bg: #14191F;
+          --tw-fg: #ECF2F5;
+          --tw-muted: #B6C4CE;
+          --tw-accent: #4FD1C5;
+          --tw-ocean: #4FD1C5;
+          --tw-caution: #F6AD55;
+          --tw-surface: #1A242B;
+          --tw-border: #2B4C52;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        background: var(--tw-bg);
+        color: var(--tw-fg);
+        line-height: 1.6;
+      }
+      main {
+        max-width: 46rem;
+        margin: 3rem auto;
+        padding: 0 1.25rem;
+      }
+      .eyebrow {
+        color: var(--tw-caution);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        margin: 0 0 0.5rem;
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: 2rem;
+        line-height: 1.2;
+      }
+      p { color: var(--tw-muted); }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0;
+        display: grid;
+        gap: 0.65rem;
+      }
+      a {
+        color: var(--tw-accent);
+        font-weight: 600;
+        text-underline-offset: 3px;
+      }
+      a:hover { color: var(--tw-ocean); }
+      a:focus-visible {
+        outline: 3px solid var(--tw-accent);
+        outline-offset: 2px;
+      }
+      .notice {
+        margin-top: 2.5rem;
+        padding: 1rem 1.125rem;
+        border-left: 4px solid var(--tw-accent);
+        background: var(--tw-surface);
+        border-radius: 0.25rem;
+        font-size: 0.85rem;
+      }
+      .notice p { color: var(--tw-fg); margin: 0 0 0.5rem; }
+      .notice p:last-child { margin-bottom: 0; }
+    </style>
+  </head>
+  <body data-trailwright-404="true">
+    <main>
+      <p class="eyebrow">404 — Not Found</p>
+      <h1>That Trailwright page does not exist.</h1>
+      <p>
+        If you followed an older link from one of the legacy US FSI AI governance repositories,
+        check the destination sections below or inspect the retired-scope index.
+      </p>
+      <nav aria-label="Primary site sections">
+        <ul>
+          <li><a href="/">Project Trailwright Home</a></li>
+          <li><a href="/foundation/">Foundation &amp; US FSI Regulatory Hub</a></li>
+          <li><a href="/agents/">Agents (Copilot Studio &amp; Microsoft Agent 365)</a></li>
+          <li><a href="/workplace/">Workplace (Microsoft 365 Copilot &amp; Copilot Cowork)</a></li>
+          <li><a href="/solutions/">Solutions &amp; Phase 3 Roadmap</a></li>
+          <li><a href="/retired/">Retired &amp; Out-of-Scope Index</a></li>
+        </ul>
+      </nav>
+      <aside class="notice" aria-label="Project legal and trademark notices" data-trailwright-notice="true">
+        <p>
+          <strong>Unofficial community project — informational only — we are not lawyers.</strong>
+          Nothing on this site constitutes legal, regulatory, audit, or compliance advice or
+          certifies regulatory compliance.
+        </p>
+        <p>
+          Source text and scripts are licensed under the <strong>MIT License</strong>. Microsoft,
+          Microsoft 365, Microsoft 365 Copilot, Copilot Studio, and Azure are trademarks of the
+          Microsoft group of companies. Microsoft product screenshots are not licensed under this
+          repository's MIT License; use is subject to Microsoft's applicable permission and
+          trademark terms.
+        </p>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+/* Project Trailwright — Prompt 4 WCAG AA Palette & System Font Stack
+ * Zero external runtime fetches (no webfont CDNs, no external icons).
+ * Locked Prompt 4 AA tokens: #0E6E63, #0B6A77, #9A4A17, #4FD1C5.
+ */
+
+:root {
+  --sl-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Dark theme defaults (Starlight default) */
+  --sl-color-accent-low: #103230;
+  --sl-color-accent: #4FD1C5;
+  --sl-color-accent-high: #B2F5EA;
+  --tw-color-ocean: #4FD1C5;
+  --tw-color-caution: #F6AD55;
+  --tw-notice-bg: #172026;
+  --tw-notice-border: #2B4C52;
+}
+
+:root[data-theme='light'] {
+  /* Light theme — WCAG AA >= 4.5:1 on white backgrounds */
+  --sl-color-accent-low: #E6F4F2;
+  --sl-color-accent: #0E6E63;
+  --sl-color-accent-high: #084740;
+  --tw-color-ocean: #0B6A77;
+  --tw-color-caution: #9A4A17;
+  --tw-notice-bg: #F3F8F7;
+  --tw-notice-border: #0E6E63;
+}
+
+/* High-visibility WCAG AA keyboard focus indicators */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.tw-caution-label {
+  color: var(--tw-color-caution);
+  font-weight: 600;
+}
+
+.tw-ocean-badge {
+  color: var(--tw-color-ocean);
+  font-weight: 600;
+}
+
+.tw-site-notice {
+  margin-top: 2rem;
+  padding: 1rem 1.125rem;
+  border-left: 4px solid var(--tw-notice-border);
+  background: var(--tw-notice-bg);
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.tw-site-notice p {
+  margin: 0 0 0.5rem;
+}
+
+.tw-site-notice p:last-child {
+  margin-bottom: 0;
+}

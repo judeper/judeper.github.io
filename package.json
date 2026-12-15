@@ -1,0 +1,28 @@
+{
+  "name": "trailwright",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Project Trailwright — US FSI AI governance documentation and lab-validated solutions for Microsoft 365 Copilot, Copilot Cowork, Copilot Studio Agents, and Microsoft Agent 365.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check/run-all.mjs",
+    "check:schema": "node scripts/check/check-schema.mjs",
+    "check:facts": "node scripts/check/check-facts.mjs",
+    "check:links": "node scripts/check/check-links.mjs",
+    "check:screenshots": "node scripts/check/check-screenshots.mjs",
+    "check:build": "node scripts/check/check-build.mjs",
+    "check:pagefind": "node scripts/check/check-pagefind.mjs",
+    "check:redirects": "node scripts/check/check-redirects.mjs",
+    "redirects:generate": "node scripts/generate-redirects.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "js-yaml": "5.5.1"
+  }
+}
