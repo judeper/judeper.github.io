@@ -27,4 +27,13 @@ All technical solutions published here are **read-only**, executed interactively
 | [Microsoft 365 Copilot DLP & Sensitivity Audit](/solutions/m365-copilot-dlp-sensitivity-audit/) | Purview IPPSSession sensitivity labels, label policies, DLP policies & Copilot location | Lab-tested (2026-12-15) |
 | [Microsoft 365 Copilot Audit & Retention Check](/solutions/m365-copilot-audit-retention-check/) | Exchange Online unified audit, 24h `CopilotInteraction` count (zero prompt text), retention policies | Lab-tested (2026-12-15) |
 
-See the [Solutions Roadmap](/solutions/roadmap/) for Wave 3.2+ deferred solutions and legacy disposition mapping.
+## Wave 3.2 Solutions (Lab-Tested 2026-12-15)
+
+| Solution | Scope | Status |
+|---|---|---|
+| [Microsoft 365 Copilot License & Access Audit](/solutions/m365-copilot-license-access-audit/) | Graph v1.0 subscribed SKUs, aggregate licensed/disabled user counts (zero PII), Entra access-review definitions | Lab-tested (2026-12-15) |
+| [Cowork Edge Browser Policy Check](/solutions/cowork-edge-browser-policy-check/) | Graph v1.0 Intune device configuration & MAM policies for Edge for Business / Cowork browser controls | Lab-tested (2026-12-15) |
+| [Copilot Agent Inventory](/solutions/copilot-agent-inventory/) | Power Platform BAP environments + Entra app registrations & service principals | Lab-tested (2026-12-15) |
+| [Environment Lifecycle Management Audit](/solutions/environment-lifecycle-management/) | Power Platform environment SKU distribution, Managed Environment ratio, security-group & region posture | Lab-tested (2026-12-15) |
+
+See the [Solutions Roadmap](/solutions/roadmap/) for Wave 3.3+ deferred solutions and legacy disposition mapping.

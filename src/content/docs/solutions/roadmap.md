@@ -27,8 +27,8 @@ All technical solutions published under Project Trailwright require synthetic GA
 - <span id="m365-copilot-readiness-audit">**[Microsoft 365 Copilot Readiness Audit](/solutions/m365-copilot-readiness-audit/)** (`m365-copilot-readiness-audit`)</span> — Lab-tested 2026-12-15; live Microsoft Graph and SharePoint Online readiness and sharing posture collector (Wave 3.1).
 - <span id="m365-copilot-dlp-sensitivity-audit">**[Microsoft 365 Copilot DLP & Sensitivity Audit](/solutions/m365-copilot-dlp-sensitivity-audit/)** (`m365-copilot-dlp-sensitivity-audit`)</span> — Lab-tested 2026-12-15; live Microsoft Purview sensitivity label and DLP policy posture auditor (Wave 3.1).
 - <span id="m365-copilot-audit-retention-check">**[Microsoft 365 Copilot Audit & Retention Check](/solutions/m365-copilot-audit-retention-check/)** (`m365-copilot-audit-retention-check`)</span> — Lab-tested 2026-12-15; live Exchange Online and Purview unified audit (`CopilotInteraction` count only) and retention verifier (Wave 3.1).
-- <span id="m365-copilot-license-access-audit">**`m365-copilot-license-access-audit`**</span> — Live Microsoft 365 Copilot license assignment and access-review auditor (Wave 3.2).
-- <span id="cowork-edge-browser-policy-check">**`cowork-edge-browser-policy-check`**</span> — Live Microsoft Edge for Business and Cowork browser-control policy verifier (Wave 3.2).
+- <span id="m365-copilot-license-access-audit">**[Microsoft 365 Copilot License & Access Audit](/solutions/m365-copilot-license-access-audit/)** (`m365-copilot-license-access-audit`)</span> — Lab-tested 2026-12-15; live Microsoft 365 Copilot license assignment and Entra access-review auditor (Wave 3.2).
+- <span id="cowork-edge-browser-policy-check">**[Cowork Edge Browser Policy Check](/solutions/cowork-edge-browser-policy-check/)** (`cowork-edge-browser-policy-check`)</span> — Lab-tested 2026-12-15; live Microsoft Edge for Business and Cowork Intune browser-control policy verifier (Wave 3.2).
 
 ## Waves 3.2+ Deferred Surviving `FSI-AgentGov-Solutions` (38)
 
@@ -47,7 +47,7 @@ Each item below is triaged as `defer-phase-3` pending dependency locking, PowerS
 - <span id="coi-testing">`coi-testing`</span>
 - <span id="compliance-dashboard">`compliance-dashboard`</span>
 - <span id="content-moderation-monitor">`content-moderation-monitor`</span>
-- <span id="copilot-agent-inventory">`copilot-agent-inventory`</span>
+- <span id="copilot-agent-inventory">**[Copilot Agent Inventory](/solutions/copilot-agent-inventory/)** (`copilot-agent-inventory`)</span> *(Lab-tested 2026-12-15, Wave 3.2)*
 - <span id="copilot-billing-governance">`copilot-billing-governance`</span>
 - <span id="copilot-studio-analytics">`copilot-studio-analytics`</span>
 - <span id="credential-oversharing-detector">`credential-oversharing-detector`</span>
@@ -56,7 +56,7 @@ Each item below is triaged as `defer-phase-3` pending dependency locking, PowerS
 - <span id="deny-event-correlation-report">`deny-event-correlation-report`</span>
 - <span id="dr-testing-framework">`dr-testing-framework`</span>
 - <span id="early-release-validation">`early-release-validation`</span>
-- <span id="environment-lifecycle-management">`environment-lifecycle-management`</span>
+- <span id="environment-lifecycle-management">**[Environment Lifecycle Management Audit](/solutions/environment-lifecycle-management/)** (`environment-lifecycle-management`)</span> *(Lab-tested 2026-12-15, Wave 3.2)*
 - <span id="eval-gate">`eval-gate`</span>
 - <span id="file-upload-security">`file-upload-security`</span>
 - <span id="generative-ai-config-auditor">`generative-ai-config-auditor`</span>
