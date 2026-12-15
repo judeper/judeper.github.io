@@ -14,19 +14,19 @@ All technical solutions published under Project Trailwright require synthetic GA
 - **Legacy `FSI-AgentGov-Solutions` (43 triaged):** All 43 solutions fall into the `prose-and-scripts` artifact class (`0` Dataverse `.zip` packages, `0` symlinks or reparse points, `0` secrets detected, MIT license provenance confirmed). One item (`finra-supervision-workflow`) is retired to the [FINRA Scope Notice](/foundation/regulatory/finra-scope-notice/) under the hard no-contact boundary, and one overlapping item (`unrestricted-agent-sharing-detector`) is consolidated into `#agent-sharing-access-restriction-detector`. The remaining **41 surviving solutions** are scheduled across Wave 3.1 (3 flagship candidates) and Waves 3.2+ (38 deferred items).
 - **Legacy `FSI-CopilotGov-Solutions` (23 offline stubs retired):** All 23 offline-only legacy stubs are retired rather than migrated unverified — see [Retired & Out-of-Scope Index](/retired/#offline-stub) — and replaced in Phase 3 by **5–8 net-new live Microsoft 365 Copilot and Microsoft 365 Copilot Cowork governance scripts**.
 
-## Wave 3.1 Flagship Solutions (Unlocks Cutover 4B)
+## Wave 3.1 Flagship Solutions (Lab-Tested 2026-12-15 — Unlocks Cutover 4B)
 
 ### Surviving `FSI-AgentGov-Solutions` Hardening Candidates (3)
 
-- <span id="audit-compliance-manager">**`audit-compliance-manager`**</span> — Unified Purview and Power Platform audit-configuration validator (empty-dir intake verified).
-- <span id="conditional-access-automation">**`conditional-access-automation`**</span> — Microsoft Entra ID Conditional Access baseline exporter and drift auditor for Microsoft 365 Copilot and agent workloads (empty-dir intake verified).
-- <span id="agent-access-monitor">**`agent-access-monitor`**</span> — Power Platform environment and Copilot Studio agent access posture validator (empty-dir intake verified).
+- <span id="audit-compliance-manager">**[Audit Compliance Manager](/solutions/audit-compliance-manager/)** (`audit-compliance-manager`)</span> — Lab-tested 2026-12-15; unified Exchange Online, Purview, and Power Platform BAP audit-configuration validator.
+- <span id="conditional-access-automation">**[Conditional Access Automation](/solutions/conditional-access-automation/)** (`conditional-access-automation`)</span> — Lab-tested 2026-12-15; Microsoft Graph v1.0 Entra ID Conditional Access baseline exporter and posture summary.
+- <span id="agent-access-monitor">**[Agent Access Monitor](/solutions/agent-access-monitor/)** (`agent-access-monitor`)</span> — Lab-tested 2026-12-15; Power Platform environment, connector DLP, and Entra app registration inventory.
 
 ### Net-New Live Microsoft 365 Copilot & Cowork Solutions (3 Wave 3.1 + 2 Wave 3.2)
 
-- <span id="m365-copilot-readiness-audit">**`m365-copilot-readiness-audit`**</span> — Live Microsoft Graph and SharePoint Online readiness and oversharing posture collector (Wave 3.1).
-- <span id="m365-copilot-dlp-sensitivity-audit">**`m365-copilot-dlp-sensitivity-audit`**</span> — Live Microsoft Purview sensitivity label and DLP policy posture auditor for Microsoft 365 Copilot and Cowork (Wave 3.1).
-- <span id="m365-copilot-audit-retention-check">**`m365-copilot-audit-retention-check`**</span> — Live Microsoft Purview unified audit and retention-policy evidence verifier for Copilot and Cowork interactions (Wave 3.1).
+- <span id="m365-copilot-readiness-audit">**[Microsoft 365 Copilot Readiness Audit](/solutions/m365-copilot-readiness-audit/)** (`m365-copilot-readiness-audit`)</span> — Lab-tested 2026-12-15; live Microsoft Graph and SharePoint Online readiness and sharing posture collector (Wave 3.1).
+- <span id="m365-copilot-dlp-sensitivity-audit">**[Microsoft 365 Copilot DLP & Sensitivity Audit](/solutions/m365-copilot-dlp-sensitivity-audit/)** (`m365-copilot-dlp-sensitivity-audit`)</span> — Lab-tested 2026-12-15; live Microsoft Purview sensitivity label and DLP policy posture auditor (Wave 3.1).
+- <span id="m365-copilot-audit-retention-check">**[Microsoft 365 Copilot Audit & Retention Check](/solutions/m365-copilot-audit-retention-check/)** (`m365-copilot-audit-retention-check`)</span> — Lab-tested 2026-12-15; live Exchange Online and Purview unified audit (`CopilotInteraction` count only) and retention verifier (Wave 3.1).
 - <span id="m365-copilot-license-access-audit">**`m365-copilot-license-access-audit`**</span> — Live Microsoft 365 Copilot license assignment and access-review auditor (Wave 3.2).
 - <span id="cowork-edge-browser-policy-check">**`cowork-edge-browser-policy-check`**</span> — Live Microsoft Edge for Business and Cowork browser-control policy verifier (Wave 3.2).
 
