@@ -1,0 +1,43 @@
+name: Daily Trailwright Traffic Archive (to Private Repo)
+
+on:
+  schedule:
+    # Daily at 06:00 UTC
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout private analytics repository
+        uses: actions/checkout@v7
+        with:
+          repository: judeper/trailwright-analytics
+          token: ${{ secrets.TRAILWRIGHT_ANALYTICS_PAT }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Collect GitHub Traffic API snapshot
+        env:
+          TARGET_REPO: judeper/judeper.github.io
+          TRAILWRIGHT_TRAFFIC_TOKEN: ${{ secrets.TRAILWRIGHT_ANALYTICS_PAT }}
+        run: node scripts/collect-traffic.mjs
+
+      - name: Commit updated historical archive to private repo
+        run: |
+          git config user.name "judeper"
+          git config user.email "judeper@users.noreply.github.com"
+          git add data/ SUMMARY.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(analytics): archive daily GitHub traffic $(date -u +%Y-%m-%d)"
+            git push
+          else
+            echo "No changes to commit."
+          fi
