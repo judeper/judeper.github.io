@@ -3,11 +3,13 @@ title: Project Trailwright
 description: US Financial Services AI governance documentation and lab-validated patterns for Microsoft 365 Copilot, Microsoft 365 Copilot Cowork, Copilot Studio Agents, and Microsoft Agent 365.
 page_kind: hub
 cutoff_date: "2026-12-13"
-last_reviewed: "2026-12-13"
+last_reviewed: "2026-12-16"
 claim_bearing: false
 ---
 
-Project Trailwright provides clean-sheet US Financial Services Institutions (FSI) governance guidance and implementation patterns across four commercial governed surfaces, anchored to a **13 December 2026** evidence cutoff:
+**Govern Microsoft Copilot. Check the controls. Keep evidence of what you found.**
+
+Project Trailwright is an independent technical reference and read-only evidence toolkit for US Financial Services Institutions (FSIs) across four commercial governed surfaces (baseline cutoff **13 December 2026**, refreshed **16 December 2026**). It is not legal advice or a compliance determination.
 
 1. **Microsoft 365 Copilot**
 2. **Microsoft 365 Copilot Cowork** *(Microsoft describes Cowork as part of Microsoft 365 Copilot)*
@@ -16,22 +18,23 @@ Project Trailwright provides clean-sheet US Financial Services Institutions (FSI
 
 ## Choose Your Path (3-Minute Orientation)
 
-| Your Role | Start Here | First Deliverable |
+| Your Role | Start Here | Immediate Question Answered |
 |---|---|---|
-| **CISO / Executive Sponsor** | [Executive Overview](/foundation/executive-overview/) | One-page scope, differentiation, and assurance boundaries |
-| **AI Governance Lead** | [Control-to-Evidence Matrix](/solutions/control-evidence-matrix/) | Cross-surface control-to-script traceability with upfront limitations |
-| **Compliance / Risk / Legal** | [Firm-Owned Regulatory Mapping Worksheet](/foundation/regulatory/firm-mapping-worksheet/) | Blank 8-field institutional mapping template (preserves FINRA notice-only boundary) |
-| **Microsoft CSA / Cloud Architect** | [Lab-Validated Solutions Hub](/solutions/) | 46 read-only PowerShell 7 collectors, prerequisites, and SHA-256 evidence packs |
-| **Internal Audit / Examiner Prep** | [Pagination & Local Drift-Diff Guide](/solutions/drift-diff-and-pagination/) | Schema v2.0 completeness contract (`complete` / `partial` / `unknown`) and local drift comparator |
+| **CISO / Executive Sponsor** | [Executive Overview](/foundation/executive-overview/) | What must we govern before expanding Copilot, and where do technical boundaries end? |
+| **AI Governance Lead / Program Manager** | [Control-to-Evidence Matrix](/solutions/control-evidence-matrix/) | Which controls map to which collectors, and what evidence limitations exist upfront? |
+| **Compliance / Risk / Legal** | [Firm-Owned Regulatory Mapping Worksheet](/foundation/regulatory/firm-mapping-worksheet/) | Which US FSI obligations require institutional interpretation? *(FINRA notice-only preserved)* |
+| **IT Administrator / Platform Owner** | [Lab-Validated Solutions Hub](/solutions/) | What can I inspect safely today with read-only PowerShell 7 collectors and SHA-256 receipts? |
+| **Internal Audit / Examiner Prep** | [Pagination & Local Drift-Diff Guide](/solutions/drift-diff-and-pagination/) | What does our evidence snapshot prove, where is coverage `partial`, and what changed since last run? |
 
 ## Start Here (Core Guides)
 
-- [Purview Audit Retention](/foundation/controls/purview-audit-retention/) — Foundation shared control.
+- [Purview Audit Retention](/foundation/controls/purview-audit-retention/) & [Purview eDiscovery Evidence Matrix](/foundation/controls/purview-ediscovery-evidence-matrix/) — Foundation shared controls and artifact preservation boundaries.
 - [Immutable Blob Storage and Purview Preservation Lock](/foundation/controls/immutable-storage-and-preservation-lock/) — Supporting immutability controls.
 - [Network Isolation and Virtual Network Integration](/foundation/controls/network-isolation-vnet/) — Copilot Studio VNet pattern.
 - [US FSI Regulatory Hub](/foundation/regulatory/) — [US FSI Regulatory Baseline](/foundation/regulatory/us-fsi-baseline/), [FINRA Scope Notice](/foundation/regulatory/finra-scope-notice/), and [Post-Cutoff Watch Register](/foundation/regulatory/post-cutoff-watch/).
 - [Responsibility Matrix (RACI)](/foundation/responsibility-matrix/) & [Readiness Assessment](/foundation/readiness-assessment/) — One operational RACI and short unscored checklist.
 - [Copilot Studio Harnesses & Evaluation](/agents/harnesses-and-evaluation/) & [Microsoft Agent 365 Core Governance](/agents/agent-365-governance/).
+- [Copilot Chat & Licensing Governance Matrix](/workplace/copilot-chat-license-governance-matrix/) & [Code Generation and Execution Governance](/workplace/copilot-code-governance/) — Three user personas, PAYG boundaries, and separate code-runtime profiles.
 - [SharePoint Restricted Content Discovery](/workplace/pillar-2-security/sharepoint-restricted-content-discovery/), [Cowork Local Browser and Edge Policy Controls](/workplace/pillar-2-security/cowork-edge-browser-controls/), [Cowork Governance Delta](/workplace/cowork-governance-delta/), and [Cowork DLP Direct-Upload Limitation](/workplace/cowork-dlp-direct-upload-limitation/).
 
 ## Site Sections

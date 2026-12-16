@@ -42,7 +42,7 @@ Executed interactively in a dedicated synthetic GA commercial tenant on `pwsh 7.
 ## Running the Script
 
 ```powershell
-# 1. Connect read-only Purview IPPSSession (-DisableWAM avoids Corp WAM hijack on Entra-joined Windows)
+# 1. Connect read-only Purview IPPSSession (-DisableWAM prevents unintended corporate sign-in on Entra-joined Windows)
 Connect-IPPSSession -DisableWAM -ShowBanner:$false -CommandName Get-Label,Get-LabelPolicy,Get-DlpCompliancePolicy
 
 # 2. Run read-only snapshot (or pass -DryRun for an offline synthetic self-test)

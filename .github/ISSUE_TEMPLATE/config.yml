@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security or Accidental Tenant Data Disclosure
+    url: https://github.com/judeper/judeper.github.io/blob/main/SECURITY.md
+    about: Do NOT open a public issue for security vulnerabilities or accidentally exposed tenant IDs, tokens, or PII.
+  - name: Official Microsoft Support (Not Project Trailwright)
+    url: https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-support
+    about: Project Trailwright is an unofficial community project with no SLA and cannot troubleshoot Microsoft tenant outages or licensing disputes.

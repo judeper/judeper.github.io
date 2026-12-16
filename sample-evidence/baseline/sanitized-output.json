@@ -1,0 +1,34 @@
+{
+  "slug": "copilot-agent-inventory",
+  "schema_version": "2.0",
+  "executed_utc": "2026-12-15T14:00:00Z",
+  "synthetic_fixture": true,
+  "coverage": {
+    "coverage_status": "complete",
+    "pages_read": 1,
+    "items_seen": 3,
+    "items_emitted": 3
+  },
+  "data": {
+    "items": [
+      {
+        "id": "env-001",
+        "name": "Default-Synthetic-Env",
+        "type": "PowerPlatformEnvironment",
+        "managed": true
+      },
+      {
+        "id": "env-002",
+        "name": "FSI-Pilot-Env",
+        "type": "PowerPlatformEnvironment",
+        "managed": false
+      },
+      {
+        "id": "app-001",
+        "name": "Synthetic-Copilot-Helper",
+        "type": "EntraApplication",
+        "signInAudience": "AzureADMyOrg"
+      }
+    ]
+  }
+}

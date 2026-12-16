@@ -3,7 +3,7 @@ title: "Microsoft 365 Copilot Cowork Governance Delta Guide"
 description: "What differs for Microsoft 365 Copilot Cowork administration and Microsoft Purview governance, including access, local browser use, Microsoft Edge policies, and Purview coverage, as of the 2026-12-13 evidence cutoff."
 page_kind: guide
 cutoff_date: "2026-12-13"
-last_reviewed: "2026-12-13"
+last_reviewed: "2026-12-16"
 surfaces:
   - microsoft-365-copilot-cowork
   - microsoft-365-copilot
@@ -28,9 +28,10 @@ The admin governance article states it describes worldwide administration and th
 
 ## Access to Cowork
 
-- To allow users to access Cowork, admins must enable usage-based billing.
-- A spending policy is an access control, not only a budget. Users in the scope of a spending policy that selects Cowork can use Cowork. To remove access, remove the user from every spending policy that includes Cowork. A low credit limit doesn't block access.
-- The agent-based access control from the Frontier and Preview versions is deprecated for access control. Copilot Cowork is generally available and is no longer managed by selecting All Agents > Cowork in the Microsoft 365 admin center. The Cowork agent entry is still visible under Agents > All Agents, but configuration on it has no effect on who can use Cowork.
+- To allow users to access Cowork, admins must enable usage-based billing and assign a spending policy that selects Cowork.
+- **Spending-policy membership is the authorization control:** Any user in the scope of *any* spending policy selecting Cowork gets access — even a 1-credit policy. To deny access, remove the user from every Cowork-selecting spending policy.
+- **Overlapping policies & asynchronous caps:** When multiple spending policies match a user, the higher user limit takes precedence before documented tie-breakers. Credit limits are enforced **asynchronously**, not as hard real-time stops — a user can initiate additional tasks after hitting a limit before enforcement takes effect.
+- **Legacy agent entry deprecated:** Copilot Cowork is GA and no longer governed by `All Agents > Cowork` in the Microsoft 365 admin center. Changes on that legacy entry have no effect on Cowork access.
 
 ### Migrating from Frontier or preview access control
 
@@ -100,20 +101,18 @@ Capabilities Microsoft lists as supported for Cowork AI interactions: DSPM and D
 - **Visibility:** Cowork interactions display in Activity Explorer on the AI activities tab in DSPM and DSPM for AI (classic). They don't display in the Apps and agents dashboard or the AI observability page.
 - **Sensitivity label inheritance:** Cowork supports inheritance for new Word, Excel, PowerPoint, Outlook, and PDF content based on a labeled item, which inherits the source label and protection setting. Labels with user-defined permissions aren't supported yet. No label is applied when the label isn't available to the user, or for files over 50 MB. With multiple sources, the highest-priority label is used. Users can override or replace an inherited label.
 - **Encryption without sensitivity labels:** AI apps can still check VIEW and EXTRACT usage rights before returning data, but there is no automatic inheritance of protection for new items.
-- **Direct uploads and DLP:** DLP can't scan the contents of files uploaded directly into prompts; it checks only the typed prompt text. See [Microsoft Purview DLP Direct-Upload Limitation for Copilot Cowork](/workplace/cowork-dlp-direct-upload-limitation/). Per `purview-dlp-copilot-cowork`, blocking external email and customizing the link in Copilot policy tips aren't yet supported for Cowork.
+- **Direct uploads and DLP:** DLP cannot scan the contents of files uploaded directly into prompts in the December 2026 GA baseline; it checks only typed prompt text. See [Microsoft Purview DLP Direct-Upload Limitation for Copilot Cowork](/workplace/cowork-dlp-direct-upload-limitation/). *(Attached-file SIT DLP and preclassified-SIT grounding restrictions are tracked as **Pre-GA Readiness** targeting January 2027 preview in `preview-register.yml` — do not treat them as GA controls.)*
+- **Information Barriers:** Microsoft documents unsupported Information Barriers behavior for Cowork plugin/skill management, including embedded knowledge upload restrictions in Information Barriers-enabled tenants.
+- **Temporary execution environment:** Cowork processes task files in a temporary isolated environment within the Microsoft 365 service boundary and destroys it upon task completion. This isolation does not guarantee that every intermediate runtime command or generated artifact is preserved in Purview eDiscovery.
 
-## Obligation classification and rollout recommendation
+## Recommended checks (not regulatory requirements)
 
-**Classification: Trailwright implementation choice.** These recommendations are Trailwright editorial engineering guidance and are not a legal or regulatory mandate.
-
-**Trailwright implementation choice:**
-
-- Treat spending policies as the Cowork access control, and retire any reliance on the deprecated Cowork agent entry.
+- Audit **every** spending policy selecting Cowork (not just a narrow pilot policy) before certifying who can access Cowork, and retire any reliance on the deprecated Cowork agent entry.
 - Decide separately whether to enable tenant browser permission, and scope it to specific users and groups before broadening.
-- If you configure browser-use site lists, test them for the empty-allow-list behavior and confirm devices meet the Edge 152 and Edge 158 requirements.
-- Don't rely on DLP prompt scanning for uploaded files; pair it with sensitivity labels and other governance controls.
+- If you configure browser-use site lists, test empty-allow-list behavior and confirm devices meet the Edge 152 and Edge 158 prerequisites.
+- Do not claim Purview Data Classification or Compliance Manager coverage for Cowork interactions, and do not rely on GA DLP prompt scanning for directly uploaded files.
 
-Related: [Workplace](/workplace/) and [Purview audit retention](/foundation/controls/purview-audit-retention/).
+Related: [Workplace](/workplace/) · [Copilot Chat & Licensing Governance Matrix](/workplace/copilot-chat-license-governance-matrix/) · [Purview eDiscovery Evidence Matrix](/foundation/controls/purview-ediscovery-evidence-matrix/).
 
 ## Evidence provenance
 

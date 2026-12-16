@@ -1,10 +1,10 @@
 ---
 title: Post-Cutoff Watch Register
-description: Captured post-cutoff regulatory comment deadline excluded from the 13 December 2026 baseline, plus quarterly refresh rules.
+description: Regulatory proposals, effective-date milestones, and state adoption trackers monitored beyond the 13 December 2026 baseline.
 page_kind: regulatory
 legal_status: informational
 cutoff_date: "2026-12-13"
-last_reviewed: "2026-12-13"
+last_reviewed: "2026-12-16"
 claim_bearing: true
 evidence_ids:
   - reg-fdic-tprm-comment-ext
@@ -14,7 +14,16 @@ evidence_ids:
 
 ## Scope note
 
-This register tracks captured milestones that fall after the 13 December 2026 cutoff and are therefore excluded from the operative baseline. Entries are informational. They are not obligations and do not change the operative requirements described on other pages.
+This register tracks regulatory proposals, upcoming effective dates, and state implementation updates monitored beyond the frozen 13 December 2026 baseline (last refreshed **16 December 2026**). Entries are informational watch items; they are not legal advice and do not replace counsel review.
+
+## Active Watch Items (Refreshed 16 December 2026)
+
+| Authority / Instrument | Instrument Type | Key Date | Scope & Operational Caution |
+|---|---|---|---|
+| **Colorado SB 26-189** *(replaces original SB 24-205 framework)* | `statute` + final implementing rules (filed Dec 9, 2026) | **Effective Jan 1, 2027** | Governs automated decision-making technology influencing consequential consumer decisions. Tie applicability to the specific decision-making use case — do not generalize to every internal Copilot productivity deployment. Separate from Colorado insurance rule **3 CCR 702-10**. |
+| **SEC Proposal S7-2026-42** *(Investment Adviser Recordkeeping Modernization)* | `proposal` (issued Dec 10, 2026) | **Comments due Feb 12, 2027** | Proposes investment-adviser recordkeeping modernization and an off-channel communications safe harbor. **Proposal only** — do not rely on the proposed safe harbor as effective law. |
+| **OCC Bulletin 2026-46 / FDIC FIL-58-2026** *(Proposed Interagency TPRM Guidance)* | `proposal` (extended Nov 13, 2026) | **Comments due Dec 16, 2026** | Non-binding proposed supervisory guidance. Until finalized, the **2023 Interagency TPRM Guidance (OCC 2023-17)** remains the operative guidance. |
+| **NAIC AI Model Bulletin Implementation Map** | `model-bulletin-state-adoption` (updated Dec 3, 2026) | **30 adopting jurisdictions + 3 separate state regimes** | Model bulletin is not universally binding across states; insurers must verify state-specific legal force and separate state insurance regulations individually. |
 
 ## Third-party risk management proposed guidance: comment deadline 16 Dec 2026
 

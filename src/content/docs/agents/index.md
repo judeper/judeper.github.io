@@ -3,14 +3,14 @@ title: Agents — Copilot Studio & Microsoft Agent 365
 description: Governance controls for Copilot Studio Agents (Pillars 1–4, dated Harnesses & Evaluation) and Microsoft Agent 365.
 page_kind: hub
 cutoff_date: "2026-12-13"
-last_reviewed: "2026-12-13"
+last_reviewed: "2026-12-16"
 surfaces:
   - copilot-studio-agents
   - microsoft-agent-365
 claim_bearing: false
 ---
 
-The Agents section covers commercial US FSI governance controls for **Copilot Studio Agents** (Pillars 1–4 plus the dated Harnesses and Agent Evaluation guide) and **Microsoft Agent 365** core governance.
+**Control who can build, publish, access, and operate Copilot Studio agents and Microsoft Agent 365 identities.**
 
 ## Copilot Studio Agents
 

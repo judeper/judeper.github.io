@@ -17,6 +17,23 @@ Every collector invokes `solutions/_common/TrailwrightEvidence.psm1`, which writ
 - **What these collectors prove:** Point-in-time configuration state returned by documented read-only APIs for the authenticated principal's visible scope, plus cryptographic file integrity against the recorded SHA-256 manifest.
 - **What these collectors do NOT prove:** Full-tenant completeness across unpaginated or permission-restricted objects, runtime enforcement effectiveness, absence of unmanaged/shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the regulated institution's responsibility.
 
+## Start by Outcome: 8 Customer-Facing Playbooks
+
+Instead of browsing 46 individual scripts, start with the governance outcome you need. Every playbook reuses shared read-only collectors without multiplying scripts per regulator:
+
+| # | Playbook | Primary Audience | Core Collectors & Guides |
+|---|---|---|---|
+| 1 | **Examination Evidence Readiness** | Internal Audit / Examiner Prep | [Audit Compliance Manager](/solutions/audit-compliance-manager/), [Copilot Audit & Retention Check](/solutions/m365-copilot-audit-retention-check/), [Pagination & Drift-Diff](/solutions/drift-diff-and-pagination/), [Purview eDiscovery Matrix](/foundation/controls/purview-ediscovery-evidence-matrix/) |
+| 2 | **Data Protection & Oversharing** | Security / Purview Admin | [Copilot Readiness Audit](/solutions/m365-copilot-readiness-audit/), [Copilot DLP & Sensitivity Audit](/solutions/m365-copilot-dlp-sensitivity-audit/), [SharePoint Restricted Content Discovery](/workplace/pillar-2-security/sharepoint-restricted-content-discovery/) |
+| 3 | **Privacy & Incident Response (Reg S-P / 36-hr / 72-hr)** | Compliance / Risk / Legal | [Conditional Access Automation](/solutions/conditional-access-automation/), [Copilot DLP & Sensitivity Audit](/solutions/m365-copilot-dlp-sensitivity-audit/), [US FSI Regulatory Baseline](/foundation/regulatory/us-fsi-baseline/), [Firm Mapping Worksheet](/foundation/regulatory/firm-mapping-worksheet/) |
+| 4 | **Books, Records & Retention** | Broker-Dealer / Adviser Compliance | [Purview Audit Retention](/foundation/controls/purview-audit-retention/), [Purview eDiscovery Matrix](/foundation/controls/purview-ediscovery-evidence-matrix/), [Copilot Audit & Retention Check](/solutions/m365-copilot-audit-retention-check/) |
+| 5 | **Agent Inventory, Ownership & Privilege** | IT Admin / Platform Owner | [Copilot Agent Inventory](/solutions/copilot-agent-inventory/), [Agent Access Monitor](/solutions/agent-access-monitor/), [Microsoft Agent 365 Governance](/agents/agent-365-governance/) |
+| 6 | **AI Adoption, Licensing & Cost Governance** | AI Program Manager / FinOps | [Copilot Chat & Licensing Matrix](/workplace/copilot-chat-license-governance-matrix/), [Agent Cost Reporting](/solutions/agent-cost-reporting/), [Copilot Studio Analytics](/solutions/copilot-studio-analytics/) |
+| 7 | **Autonomous Work (Cowork) & Code Governance** | Security Architect / IT Admin | [Cowork Governance Delta](/workplace/cowork-governance-delta/), [Code Generation & Execution Governance](/workplace/copilot-code-governance/), [Cowork Edge Browser Controls](/workplace/pillar-2-security/cowork-edge-browser-controls/) |
+| 8 | **State-Specific FSI Overlays (NYDFS / CO / NAIC)** | Compliance / Legal | [US FSI Regulatory Baseline](/foundation/regulatory/us-fsi-baseline/), [Post-Cutoff Watch Register](/foundation/regulatory/post-cutoff-watch/), [Firm Mapping Worksheet](/foundation/regulatory/firm-mapping-worksheet/) |
+
+> **Reproducible evidence fixture:** See [`sample-evidence/`](https://github.com/judeper/judeper.github.io/tree/main/sample-evidence) in the repository for synthetic Schema v2.0 baseline/current JSON snapshots, SHA-256 manifests, and expected `Compare-TrailwrightEvidence.ps1` drift-diff outputs (`Added`, `Removed`, `Changed`, `Unchanged`, `Unknown`).
+
 ## Wave 3.1 Flagship Solutions (Lab-Tested 2026-12-15)
 
 ### Surviving `FSI-AgentGov-Solutions` Hardened Flagships (3)

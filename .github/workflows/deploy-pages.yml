@@ -36,6 +36,8 @@ jobs:
         run: npm ci
 
       - name: Run full deterministic verification suite (includes astro build + Pagefind + sitemap)
+        env:
+          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
         run: npm run check
 
       - name: Generate canonical redirect stubs + Linux lowercase aliases (post-Pagefind, post-sitemap)

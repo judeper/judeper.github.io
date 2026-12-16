@@ -1,5 +1,7 @@
 import fs from 'node:fs';
-import { DOCS_DIR, listFiles, loadConfig, parseFrontmatter, relPath, reportAndExit } from './lib.mjs';
+import path from 'node:path';
+import { load as yamlLoad } from 'js-yaml';
+import { DOCS_DIR, ROOT, listFiles, loadConfig, parseFrontmatter, relPath, reportAndExit } from './lib.mjs';
 
 const config = loadConfig();
 const validSurfaces = new Set((config.governed_surfaces || []).map((s) => s.id));
@@ -155,6 +157,78 @@ for (const file of files) {
       });
     }
   }
+
+  // Enforce uniform proof-boundary heading on every individual solution doc
+  const normalizedRel = rel.replace(/\\/g, '/');
+  const solutionHubExceptions = new Set([
+    'src/content/docs/solutions/index.md',
+    'src/content/docs/solutions/control-evidence-matrix.md',
+    'src/content/docs/solutions/drift-diff-and-pagination.md',
+    'src/content/docs/solutions/roadmap.md',
+  ]);
+  if (
+    normalizedRel.startsWith('src/content/docs/solutions/') &&
+    !solutionHubExceptions.has(normalizedRel) &&
+    !/^##\s+What This Proves \/ What This Does Not Prove\b/m.test(raw)
+  ) {
+    failures.push({
+      target: `${rel} (missing proof-boundary heading)`,
+      evidence: 'Every individual solution page must include "## What This Proves / What This Does Not Prove".',
+      rerun: 'npm run check:schema',
+    });
+  }
 }
 
-reportAndExit('schema', failures, `validated ${files.length} documentation files against trailwright.yml schema.`);
+// Validate machine-readable preview-register.yml
+const previewRegisterPath = path.join(ROOT, 'preview-register.yml');
+if (!fs.existsSync(previewRegisterPath)) {
+  failures.push({
+    target: 'preview-register.yml',
+    evidence: 'Missing required machine-readable preview-register.yml at repository root.',
+    rerun: 'npm run check:schema',
+  });
+} else {
+  try {
+    const reg = yamlLoad(fs.readFileSync(previewRegisterPath, 'utf8'));
+    const allowed = new Set(reg?.allowed_statuses || []);
+    const features = Array.isArray(reg?.features) ? reg.features : [];
+    if (features.length === 0) {
+      failures.push({
+        target: 'preview-register.yml',
+        evidence: 'preview-register.yml must contain at least one feature entry.',
+        rerun: 'npm run check:schema',
+      });
+    }
+    for (const f of features) {
+      if (!f.feature_id || !f.title || !f.status || !allowed.has(f.status)) {
+        failures.push({
+          target: `preview-register.yml (${f.feature_id || 'unnamed'})`,
+          evidence: `Invalid or missing feature_id, title, or status "${f.status}".`,
+          rerun: 'npm run check:schema',
+        });
+      }
+      if (!f.status_source_url || !/^https:\/\//.test(f.status_source_url)) {
+        failures.push({
+          target: `preview-register.yml (${f.feature_id || 'unnamed'})`,
+          evidence: 'Every feature entry requires an https:// status_source_url.',
+          rerun: 'npm run check:schema',
+        });
+      }
+      if (!f.last_verified_utc || !isoDateRe.test(f.last_verified_utc)) {
+        failures.push({
+          target: `preview-register.yml (${f.feature_id || 'unnamed'})`,
+          evidence: 'Every feature entry requires an ISO YYYY-MM-DD last_verified_utc date.',
+          rerun: 'npm run check:schema',
+        });
+      }
+    }
+  } catch (err) {
+    failures.push({
+      target: 'preview-register.yml',
+      evidence: `Unable to parse preview-register.yml: ${err.message}`,
+      rerun: 'npm run check:schema',
+    });
+  }
+}
+
+reportAndExit('schema', failures, `validated ${files.length} documentation files + preview-register.yml against trailwright.yml schema.`);

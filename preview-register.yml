@@ -1,0 +1,155 @@
+# Project Trailwright — Machine-Readable Product & Preview Status Register
+# Verified as of: 2026-12-16 (US commercial cloud)
+# Promotion rule: Preview -> GA requires (1) authoritative Microsoft GA source,
+# (2) matching GA Learn documentation, and (3) lab revalidation of affected collectors.
+# Never promote automatically based on a projected roadmap date.
+
+schema_version: "1.0"
+verified_utc: "2026-12-16"
+
+allowed_statuses:
+  - ga
+  - public-preview
+  - pre-ga-readiness
+  - unverified
+  - delayed
+  - cancelled
+  - retired
+
+features:
+  - feature_id: cowork-core
+    title: "Microsoft 365 Copilot Cowork (Spending-Policy Access)"
+    governed_surface: microsoft-365-copilot-cowork
+    status: ga
+    roadmap_id: ""
+    status_source_url: "https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance"
+    first_verified_utc: "2026-12-13"
+    last_verified_utc: "2026-12-16"
+    expected_ga: "GA"
+    affected_controls:
+      - "/workplace/cowork-governance-delta/"
+    lab_status: tested
+    ga_dependency: "Validate tenant availability and overlapping spending policies."
+    owner_decision: "Included in GA baseline."
+
+  - feature_id: copilot-memory-retention
+    title: "Copilot Memory Retention (Purview)"
+    governed_surface: microsoft-365-copilot
+    status: ga
+    roadmap_id: ""
+    status_source_url: "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/secure-and-govern-microsoft-copilot-and-cowork-ignite-2026-updates/4580096"
+    first_verified_utc: "2026-12-16"
+    last_verified_utc: "2026-12-16"
+    expected_ga: "GA (announced 2026-12-08)"
+    affected_controls:
+      - "/foundation/controls/purview-ediscovery-evidence-matrix/"
+    lab_status: not-tested
+    ga_dependency: "Validate historical memory preservation in synthetic tenant."
+    owner_decision: "Included in eDiscovery matrix with lab-validation caveat."
+
+  - feature_id: copilot-code
+    title: "Microsoft Copilot Code (Local & Cloud Execution)"
+    governed_surface: microsoft-365-copilot
+    status: ga
+    roadmap_id: "571887"
+    status_source_url: "https://learn.microsoft.com/en-us/copilot/code/code-admin"
+    first_verified_utc: "2026-12-16"
+    last_verified_utc: "2026-12-16"
+    expected_ga: "GA phased rollout (MC1587361 reported)"
+    affected_controls:
+      - "/workplace/copilot-code-governance/"
+    lab_status: not-tested
+    ga_dependency: "Confirm tenant rollout and verify eDiscovery capture completeness."
+    owner_decision: "Published with cloud-only baseline recommendation."
+
+  - feature_id: cowork-dlp-attached-file-sit
+    title: "Cowork Attached-File Sensitive Information Type (SIT) DLP"
+    governed_surface: microsoft-365-copilot-cowork
+    status: pre-ga-readiness
+    roadmap_id: "580459"
+    status_source_url: "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/secure-and-govern-microsoft-copilot-and-cowork-ignite-2026-updates/4580096"
+    first_verified_utc: "2026-12-16"
+    last_verified_utc: "2026-12-16"
+    expected_ga: "Public Preview targeted January 2027"
+    affected_controls:
+      - "/workplace/cowork-dlp-direct-upload-limitation/"
+      - "/workplace/cowork-governance-delta/"
+    lab_status: not-tested
+    ga_dependency: "Not available in Dec 2026 GA baseline; stage synthetic upload test corpus."
+    owner_decision: "Watch candidate; do not claim GA enforcement."
+
+  - feature_id: cowork-preclassified-sit-grounding
+    title: "Cowork Preclassified-SIT Grounding Restriction"
+    governed_surface: microsoft-365-copilot-cowork
+    status: pre-ga-readiness
+    roadmap_id: "582559"
+    status_source_url: "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/secure-and-govern-microsoft-copilot-and-cowork-ignite-2026-updates/4580096"
+    first_verified_utc: "2026-12-16"
+    last_verified_utc: "2026-12-16"
+    expected_ga: "Public Preview targeted January 2027"
+    affected_controls:
+      - "/workplace/cowork-governance-delta/"
+    lab_status: not-tested
+    ga_dependency: "Not December GA; stage SIT classification exclusions."
+    owner_decision: "Watch candidate."
+
+  - feature_id: entra-agent-user-and-assistive-ca
+    title: "Entra Agent-User Identity, Dynamic Permissions & Assistive-Agent Conditional Access"
+    governed_surface: microsoft-agent-365
+    status: public-preview
+    roadmap_id: ""
+    status_source_url: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id"
+    first_verified_utc: "2026-12-16"
+    last_verified_utc: "2026-12-16"
+    expected_ga: "TBD"
+    affected_controls:
+      - "/agents/agent-365-governance/"
+    lab_status: not-tested
+    ga_dependency: "Targeting an agent identity does not automatically target its agent-user account."
+    owner_decision: "Track as Public Preview; keep separate from GA Agent Identity Lifecycle."
+
+  - feature_id: agent-registry-graph-api
+    title: "Agent 365 Registry Graph Inventory API (/v1.0/copilot/admin/catalog/packages)"
+    governed_surface: microsoft-agent-365
+    status: public-preview
+    roadmap_id: ""
+    status_source_url: "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview"
+    first_verified_utc: "2026-12-16"
+    last_verified_utc: "2026-12-16"
+    expected_ga: "v1.0 endpoint published; Learn overview still labels API preview"
+    affected_controls:
+      - "/agents/agent-365-governance/"
+      - "/solutions/copilot-agent-inventory/"
+    lab_status: not-tested
+    ga_dependency: "Resolve Learn preview wording conflict before claiming GA API stability."
+    owner_decision: "Track as Public Preview until Learn removes preview label."
+
+  - feature_id: compliant-web-search
+    title: "Compliant Web Search for Microsoft Copilot"
+    governed_surface: microsoft-365-copilot
+    status: pre-ga-readiness
+    roadmap_id: ""
+    status_source_url: "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/secure-and-govern-microsoft-copilot-and-cowork-ignite-2026-updates/4580096"
+    first_verified_utc: "2026-12-16"
+    last_verified_utc: "2026-12-16"
+    expected_ga: "Q1 2027 commercial GA target"
+    affected_controls:
+      - "/workplace/copilot-chat-license-governance-matrix/"
+    lab_status: not-tested
+    ga_dependency: "Future dependency; document web-grounding decision record today."
+    owner_decision: "Watch candidate."
+
+  - feature_id: python-in-excel-governance
+    title: "Python in Excel Execution & Forensic Capture Profile"
+    governed_surface: microsoft-365-copilot
+    status: unverified
+    roadmap_id: ""
+    status_source_url: "https://learn.microsoft.com/en-us/copilot/code/overview"
+    first_verified_utc: "2026-12-16"
+    last_verified_utc: "2026-12-16"
+    expected_ga: "Primary-source governance verification pending"
+    affected_controls:
+      - "/workplace/copilot-code-governance/"
+    lab_status: not-tested
+    ga_dependency: "Do not substitute Code Interpreter isolation guarantees."
+    owner_decision: "Held as unverified stub until primary-source verified."

@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.0",
+  "solution": "copilot-agent-inventory",
+  "run_id": "synthetic-baseline-20261215",
+  "started_utc": "2026-12-15T14:00:00Z",
+  "completed_utc": "2026-12-15T14:00:04Z",
+  "collector_version": "2.0.0",
+  "source_commit": "synthetic-fixture",
+  "api_version": "graph-v1.0+bap-2023-06-01",
+  "query_scope": "synthetic-tenant-complete",
+  "items_seen": 3,
+  "items_emitted": 3,
+  "pages_read": 1,
+  "retry_count": 0,
+  "items_skipped": 0,
+  "errors": [],
+  "redaction_policy_version": "2.0",
+  "coverage_status": "complete",
+  "files": [
+    {
+      "file": "sanitized-output.json",
+      "sha256": "4bf60cdd7ecec50788f14d14a82026e03ce336ef0713c4a68e00383b9191b85d"
+    }
+  ]
+}

@@ -63,11 +63,65 @@ jobs:
           LIVE_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://judeper.github.io/solutions/)
           echo "live_status=${LIVE_STATUS}" >> "$GITHUB_OUTPUT"
 
+          # Check preview-register.yml for stale non-GA entries (>30d) and broken status_source_url links
+          node -e '
+            const fs = require("fs");
+            const { load } = require("js-yaml");
+            const reg = load(fs.readFileSync("preview-register.yml", "utf8"));
+            const cutoff30 = Date.now() - 30 * 24 * 60 * 60 * 1000;
+            const stale = [];
+            const urls = [];
+            for (const f of (reg.features || [])) {
+              if (f.status !== "ga" && Date.parse(f.last_verified_utc) < cutoff30) {
+                stale.push(`${f.feature_id} (${f.status}, last_verified=${f.last_verified_utc})`);
+              }
+              if (f.status_source_url) urls.push({ id: f.feature_id, url: f.status_source_url });
+            }
+            fs.writeFileSync("/tmp/stale-previews.txt", stale.join("\n"));
+            fs.writeFileSync("/tmp/preview-urls.json", JSON.stringify(urls));
+          '
+          STALE_PREVIEWS=$(grep -c . /tmp/stale-previews.txt || true)
+          echo "stale_previews=${STALE_PREVIEWS}" >> "$GITHUB_OUTPUT"
+
+          BROKEN_LINKS=0
+          : > /tmp/broken-links.txt
+          for row in $(node -e 'for (const x of JSON.parse(require("fs").readFileSync("/tmp/preview-urls.json","utf8"))) console.log(x.id+"|"+x.url);'); do
+            FID="${row%%|*}"
+            URL="${row#*|}"
+            CODE=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 15 "$URL" || echo "000")
+            if [ "$CODE" -ge 400 ] || [ "$CODE" = "000" ]; then
+              BROKEN_LINKS=$((BROKEN_LINKS + 1))
+              echo "- ${FID}: HTTP ${CODE} (${URL})" >> /tmp/broken-links.txt
+            fi
+          done
+          echo "broken_preview_links=${BROKEN_LINKS}" >> "$GITHUB_OUTPUT"
+
+          # Fetch Microsoft 365 Roadmap RSS digest (Copilot / Cowork / Purview / Agent 365)
+          curl -sL --max-time 20 "https://www.microsoft.com/en-us/microsoft-365/RoadmapFeatureRSS" -o /tmp/m365-roadmap.xml || true
+          node -e '
+            const fs = require("fs");
+            const xml = fs.existsSync("/tmp/m365-roadmap.xml") ? fs.readFileSync("/tmp/m365-roadmap.xml", "utf8") : "";
+            const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
+            const re = /(copilot|cowork|purview|agent 365|copilot studio)/i;
+            const hits = [];
+            for (const it of items) {
+              const title = (it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
+              const link = (it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "";
+              const pub = (it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "";
+              if (re.test(title) && hits.length < 15) {
+                hits.push(`- ${title.replace(/<!\[CDATA\[|\]\]>/g,"").trim()} (${pub.trim()}) — ${link.trim()}`);
+              }
+            }
+            fs.writeFileSync("/tmp/roadmap-digest.md", hits.length ? hits.join("\n") : "- (No matching Roadmap RSS items fetched)");
+          '
+
       - name: Build Risk-Weighted Decision Register
         id: register
         env:
           OPEN_PRS: ${{ steps.audit.outputs.open_prs }}
           STALE_DOCS: ${{ steps.audit.outputs.stale_docs }}
+          STALE_PREVIEWS: ${{ steps.audit.outputs.stale_previews }}
+          BROKEN_LINKS: ${{ steps.audit.outputs.broken_preview_links }}
           LIVE_STATUS: ${{ steps.audit.outputs.live_status }}
           CHECKS_OUTCOME: ${{ steps.checks.outcome }}
         run: |
@@ -103,6 +157,20 @@ jobs:
             ROWS="${ROWS}| Informational | Docs \`last_reviewed\` > 90d | \`0\` | All docs within 90-day freshness window |\n"
           fi
 
+          if [ "$STALE_PREVIEWS" != "0" ]; then
+            MATERIAL=$((MATERIAL + 1))
+            ROWS="${ROWS}| **Material** | \`preview-register.yml\` non-GA > 30d | \`${STALE_PREVIEWS}\` | Re-verify preview status & promote any GA features |\n"
+          else
+            ROWS="${ROWS}| Informational | \`preview-register.yml\` non-GA > 30d | \`0\` | All preview entries verified within 30d |\n"
+          fi
+
+          if [ "$BROKEN_LINKS" != "0" ]; then
+            MATERIAL=$((MATERIAL + 1))
+            ROWS="${ROWS}| **Material** | \`preview-register.yml\` source URLs | \`${BROKEN_LINKS}\` failing | Update moved/broken Microsoft Learn source links |\n"
+          else
+            ROWS="${ROWS}| Informational | \`preview-register.yml\` source URLs | \`0\` failing | All primary source URLs reachable |\n"
+          fi
+
           echo "critical_count=${CRITICAL}" >> "$GITHUB_OUTPUT"
           echo "material_count=${MATERIAL}" >> "$GITHUB_OUTPUT"
 
@@ -114,9 +182,27 @@ jobs:
             echo "| Severity | Signal | Observed | Recommended Maintainer Action |"
             echo "|---|---|---|---|"
             printf "%b" "$ROWS"
-          } >> "$GITHUB_STEP_SUMMARY"
+            echo ""
+            echo "### Microsoft 365 Roadmap RSS Highlights (Top 15 Copilot / Cowork / Purview / Agent 365)"
+            cat /tmp/roadmap-digest.md
+          } | tee /tmp/weekly-digest.md >> "$GITHUB_STEP_SUMMARY"
 
           printf "%b" "$ROWS" > /tmp/decision-rows.md
+
+      - name: Archive Weekly Raw Digest to Private Analytics Repo
+        if: ${{ secrets.TRAILWRIGHT_ANALYTICS_PAT != '' }}
+        env:
+          ANALYTICS_PAT: ${{ secrets.TRAILWRIGHT_ANALYTICS_PAT }}
+        run: |
+          DAY=$(date -u +%Y-%m-%d)
+          git clone --depth 1 "https://x-access-token:${ANALYTICS_PAT}@github.com/judeper/trailwright-analytics.git" /tmp/tw-analytics
+          mkdir -p /tmp/tw-analytics/digests
+          cp /tmp/weekly-digest.md "/tmp/tw-analytics/digests/weekly-${DAY}.md"
+          cd /tmp/tw-analytics
+          git config user.name "judeper"
+          git config user.email "judeper@users.noreply.github.com"
+          git add "digests/weekly-${DAY}.md"
+          git diff --cached --quiet || (git commit -m "chore(digest): weekly governance & roadmap digest ${DAY}" && git push origin HEAD:main)
 
       - name: Report Critical or Material Findings via GitHub Issue
         if: steps.register.outputs.critical_count != '0' || steps.register.outputs.material_count != '0'

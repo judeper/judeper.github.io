@@ -3,7 +3,7 @@ title: Microsoft 365 Copilot Audit & Retention Check
 description: Read-only Exchange Online and Microsoft Purview verifier for unified audit ingestion, 24-hour CopilotInteraction record counts (zero prompt content), and retention policies.
 page_kind: guide
 cutoff_date: "2026-12-13"
-last_reviewed: "2026-12-15"
+last_reviewed: "2026-12-16"
 surfaces:
   - microsoft-365-copilot
   - microsoft-365-copilot-cowork
@@ -21,7 +21,7 @@ claim_bearing: false
 `solutions/m365-copilot-audit-retention-check/Invoke-CopilotAuditRetentionCheck.ps1` replaces retired offline legacy audit/retention stubs with a live, **read-only** verification across Exchange Online and Microsoft Purview:
 
 1. **Unified audit log ingestion status** via Exchange Online `Get-AdminAuditLogConfig`.
-2. **24-hour `CopilotInteraction` audit record count** via `Search-UnifiedAuditLog -RecordType CopilotInteraction -ResultSize 100` — collecting **only the count** (zero prompt text, zero response text, zero user identifiers).
+2. **24-hour `CopilotInteraction` audit ingestion heartbeat** via `Search-UnifiedAuditLog -RecordType CopilotInteraction -ResultSize 100` — collecting **only the bounded count** (zero prompt text, zero response text, zero user identifiers).
 3. **Purview audit retention policies** via `Get-UnifiedAuditLogRetentionPolicy` and **Microsoft 365 retention compliance policies** via `Get-RetentionCompliancePolicy`.
 
 No audit or retention policies are modified, and no compliance determination is made.
@@ -33,7 +33,7 @@ Executed interactively in a dedicated synthetic GA commercial tenant on `pwsh 7.
 | Check | Observed | Source |
 |---|---|---|
 | `UnifiedAuditLogIngestionEnabled` | `True` | Exchange Online `Get-AdminAuditLogConfig` |
-| `CopilotInteractionRecords24h` | `100` (capped at `-ResultSize 100`; count only) | Exchange Online `Search-UnifiedAuditLog -RecordType CopilotInteraction` |
+| `CopilotInteractionRecords24h` | `100` returned — **query limit reached** (`-ResultSize 100`); total matching 24-hour records unknown (count only) | Exchange Online `Search-UnifiedAuditLog -RecordType CopilotInteraction` |
 | `PurviewAuditRetentionPolicies` | `2` | Purview IPPSSession `Get-UnifiedAuditLogRetentionPolicy` |
 | `M365RetentionCompliancePolicies` | `2` | Purview IPPSSession `Get-RetentionCompliancePolicy` |
 
@@ -54,9 +54,10 @@ pwsh -NoProfile -File solutions/m365-copilot-audit-retention-check/Invoke-Copilo
 ## Operational Notes & Boundaries
 
 - **Prompt privacy by design:** The script discards record payloads and records only the integer count so sensitive prompt/response text never enters governance evidence bundles.
-- **Bulk export guidance:** `Search-UnifiedAuditLog` with `-ResultSize 100` is intended as a lightweight ingestion heartbeat; for large-scale archival exports, Microsoft recommends the Office 365 Management Activity API or Microsoft Graph `auditLogQuery`.
+- **Bounded heartbeat, not a full 24-hour count:** `Search-UnifiedAuditLog -ResultSize 100` proves ingestion is active, not total daily volume. When `100` is returned, treat total matching records as unknown (`coverage_status: partial`). For full archival exports, use the Office 365 Management Activity API or Microsoft Graph `auditLogQuery`.
 - **Related guidance:** [Purview Audit Retention](/foundation/controls/purview-audit-retention/) · [Workplace Pillar 3: Compliance](/workplace/pillar-3-compliance/)
+
 ## What This Proves / What This Does Not Prove
 
-- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
-- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.
+- **What this proves:** Point-in-time read-only audit ingestion status, a bounded ingestion heartbeat, and Purview/Microsoft 365 retention policy counts returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 hashes and Schema v2.0 coverage metadata.
+- **What this does not prove:** Total 24-hour Copilot interaction volume (bounded by `-ResultSize 100`), prompt/response preservation completeness, eDiscovery exportability, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

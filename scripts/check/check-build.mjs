@@ -77,10 +77,16 @@ for (const file of htmlFiles) {
   }
 
   // 3. Assert ZERO external runtime asset fetches (scripts, stylesheets, preload, icons, images)
+  // Explicit single-URL Conditional GO allowlist for cookieless Cloudflare Web Analytics when enabled via env.
+  const cfAnalyticsEnabled = Boolean((process.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN || '').trim());
+  const allowedExternalScripts = new Set(
+    cfAnalyticsEnabled ? ['https://static.cloudflareinsights.com/beacon.min.js'] : [],
+  );
   for (const m of html.matchAll(/<script[^>]+src=["'](https?:\/\/[^"']+)["']/gi)) {
+    if (allowedExternalScripts.has(m[1])) continue;
     failures.push({
       target: `${rel} -> <script src="${m[1]}">`,
-      evidence: 'Zero external runtime script fetches allowed.',
+      evidence: 'Zero external runtime script fetches allowed (except allowlisted Cloudflare Web Analytics beacon when configured).',
       rerun: 'npm run check:build',
     });
   }

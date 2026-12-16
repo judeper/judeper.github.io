@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "compared_utc": "2026-12-16T22:48:34.9366514Z",
+  "readonly_local_diff": true,
+  "no_compliance_determination": true,
+  "human_review_required": true,
+  "baseline": {
+    "path": "C:\\dev\\trailwright\\sample-evidence\\baseline\\sanitized-output.json",
+    "sha256": "4bf60cdd7ecec50788f14d14a82026e03ce336ef0713c4a68e00383b9191b85d",
+    "slug": "copilot-agent-inventory",
+    "executed_utc": "2026-12-15T14:00:00Z",
+    "coverage_status": "complete"
+  },
+  "current": {
+    "path": "C:\\dev\\trailwright\\sample-evidence\\current\\sanitized-output.json",
+    "sha256": "4b12829534bc1912a94dcfce3e418b3667b7afa69104d54817e56ed94711ee50",
+    "slug": "copilot-agent-inventory",
+    "executed_utc": "2026-12-16T14:00:00Z",
+    "coverage_status": "partial"
+  },
+  "incomplete_evidence_warning": true,
+  "counts": {
+    "Added": 1,
+    "Removed": 0,
+    "Changed": 1,
+    "Unchanged": 1,
+    "Unknown": 1
+  },
+  "findings": [
+    {
+      "path": "items[id=app-001]",
+      "classification": "Unknown",
+      "baseline": {
+        "id": "app-001",
+        "name": "Synthetic-Copilot-Helper",
+        "type": "EntraApplication",
+        "signInAudience": "AzureADMyOrg"
+      },
+      "current": null,
+      "note": "Entity absent in current snapshot; incomplete coverage (baseline=complete, current=partial) prevents confirming removal."
+    },
+    {
+      "path": "items[id=app-002]",
+      "classification": "Added",
+      "baseline": null,
+      "current": {
+        "id": "app-002",
+        "name": "Synthetic-Cowork-Connector",
+        "type": "EntraApplication",
+        "signInAudience": "AzureADMyOrg"
+      },
+      "note": "Entity added."
+    },
+    {
+      "path": "items[id=env-001]",
+      "classification": "Unchanged",
+      "baseline": null,
+      "current": null,
+      "note": "Identical entity state."
+    },
+    {
+      "path": "items[id=env-002]",
+      "classification": "Changed",
+      "baseline": {
+        "id": "env-002",
+        "name": "FSI-Pilot-Env",
+        "type": "PowerPlatformEnvironment",
+        "managed": false
+      },
+      "current": {
+        "id": "env-002",
+        "name": "FSI-Pilot-Env",
+        "type": "PowerPlatformEnvironment",
+        "managed": true
+      },
+      "note": "Entity attributes changed."
+    }
+  ]
+}

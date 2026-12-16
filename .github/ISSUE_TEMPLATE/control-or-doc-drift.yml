@@ -1,0 +1,41 @@
+name: Documentation or Control Drift Report
+description: Report a Microsoft product change, preview-to-GA promotion, or US FSI regulatory update affecting a Trailwright page.
+title: "[Drift]: "
+labels: ["drift", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Support Boundary:** Project Trailwright is an unofficial community project (informational only, no SLA, not legal/compliance advice). Never paste tenant IDs, UPNs, tokens, or customer data.
+  - type: input
+    id: page_url
+    attributes:
+      label: Affected Trailwright page URL or path
+      placeholder: https://judeper.github.io/workplace/cowork-governance-delta/
+    validations:
+      required: true
+  - type: input
+    id: primary_source
+    attributes:
+      label: Authoritative primary source URL (Microsoft Learn, M365 Roadmap, SEC/FINRA/OCC/NYDFS)
+      placeholder: https://learn.microsoft.com/...
+    validations:
+      required: true
+  - type: dropdown
+    id: drift_type
+    attributes:
+      label: Type of drift
+      options:
+        - Preview promoted to GA (or retired)
+        - Microsoft Learn product behavior / permission change
+        - US FSI regulatory update or effective date change
+        - Broken link or stale citation
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What changed and what should be updated?
+      placeholder: Describe the exact discrepancy between the Trailwright page and the authoritative primary source.
+    validations:
+      required: true

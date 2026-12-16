@@ -1,0 +1,35 @@
+name: New FSI Governance Control or Playbook Request
+description: Propose a new US FSI control guide, outcome playbook, or read-only evidence collector.
+title: "[Request]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Project Trailwright covers Microsoft 365 Copilot, Microsoft 365 Copilot Cowork, Copilot Studio Agents, and Microsoft Agent 365 (read-only evidence only; no auto-remediation scripts; no GitHub Copilot or Azure AI Foundry app-code governance).
+  - type: input
+    id: outcome
+    attributes:
+      label: Practitioner outcome or exam question to answer
+      placeholder: e.g., Verify Purview DLP policy tips for Copilot in SharePoint libraries
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Primary governed surface
+      options:
+        - Microsoft 365 Copilot
+        - Microsoft 365 Copilot Cowork
+        - Copilot Studio Agents
+        - Microsoft Agent 365
+        - Cross-surface Purview / Entra foundation
+    validations:
+      required: true
+  - type: textarea
+    id: primary_sources
+    attributes:
+      label: Authoritative Microsoft Learn and/or US FSI regulatory references
+      placeholder: Link the official Microsoft Learn docs or regulator bulletins that define the control surface.
+    validations:
+      required: true

@@ -38,7 +38,19 @@ for (const file of contentFiles) {
   }
 }
 
-// 3. If any local screenshots exist, require a valid SHOT-01 manifest entry and page attribution
+// 3. If any local screenshots exist, require a valid SHOT-01 manifest entry, disciplined naming/budget, and page attribution
+const MAX_SITE_SCREENSHOTS = 12;
+const MAX_PAGE_SCREENSHOTS = 2;
+const FILENAME_RE = /^tw-[a-z0-9]+-[a-z0-9-]+-\d{4}-\d{2}-\d{2}-[a-z0-9-]+-\d{2}\.(png|webp|jpg|jpeg)$/;
+
+if (localImages.length > MAX_SITE_SCREENSHOTS) {
+  failures.push({
+    target: 'public/ & src/ screenshots',
+    evidence: `Found ${localImages.length} local screenshots; site budget is capped at ${MAX_SITE_SCREENSHOTS} curated synthetic-lab captures.`,
+    rerun: 'npm run check:screenshots',
+  });
+}
+
 if (localImages.length > 0) {
   const manifestPath = path.join(ROOT, 'screenshots-manifest.json');
   if (!fs.existsSync(manifestPath)) {
@@ -63,9 +75,18 @@ if (localImages.length > 0) {
     const docsTextByPath = new Map(
       listFiles(DOCS_DIR, ['.md', '.mdx']).map((f) => [relPath(f), fs.readFileSync(f, 'utf8')]),
     );
+    const pageCounts = new Map();
 
     for (const imgPath of localImages) {
       const rel = relPath(imgPath);
+      const base = path.basename(imgPath);
+      if (!FILENAME_RE.test(base)) {
+        failures.push({
+          target: rel,
+          evidence: `Screenshot filename "${base}" must match tw-{surface}-{control}-{yyyy-mm-dd}-{state}-{nn}.png.`,
+          rerun: 'npm run check:screenshots',
+        });
+      }
       const entry = byFile.get(rel);
       if (!entry) {
         failures.push({
@@ -74,6 +95,17 @@ if (localImages.length > 0) {
           rerun: 'npm run check:screenshots',
         });
         continue;
+      }
+      if (entry.used_in_page) {
+        const nextCount = (pageCounts.get(entry.used_in_page) || 0) + 1;
+        pageCounts.set(entry.used_in_page, nextCount);
+        if (nextCount > MAX_PAGE_SCREENSHOTS) {
+          failures.push({
+            target: `${entry.used_in_page} (${rel})`,
+            evidence: `Page exceeds maximum of ${MAX_PAGE_SCREENSHOTS} screenshots per page (${nextCount}).`,
+            rerun: 'npm run check:screenshots',
+          });
+        }
       }
       for (const boolField of ['full_frame_unaltered', 'synthetic_ga_lab', 'no_third_party_or_pii']) {
         if (entry[boolField] !== true) {

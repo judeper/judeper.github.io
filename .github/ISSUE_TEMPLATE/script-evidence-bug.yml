@@ -1,0 +1,37 @@
+name: Read-Only Script or Evidence Schema Bug
+description: Report a bug in a read-only PowerShell collector, pagination loop, or Compare-TrailwrightEvidence.ps1.
+title: "[Script Bug]: "
+labels: ["bug", "solutions"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Data Sanitization Warning:** Never paste real tenant IDs, domain names, UPNs, bearer tokens, or raw `sanitized-output.json` files from a production tenant. Use synthetic values or reproduce against `sample-evidence/`.
+  - type: input
+    id: script_path
+    attributes:
+      label: Script or solution slug
+      placeholder: solutions/copilot-agent-inventory/Collect-CopilotAgentInventory.ps1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: PowerShell and module versions
+      placeholder: PowerShell 7.4.x, Microsoft.Graph 2.x, ExchangeOnlineManagement 3.x
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Sanitized reproduction steps and observed output
+      placeholder: Include exact parameters used (with synthetic values), observed exit code / coverage_status, and expected behavior.
+    validations:
+      required: true
+  - type: checkboxes
+    id: sanitization_check
+    attributes:
+      label: Sanitization confirmation
+      options:
+        - label: I confirm this report contains zero real tenant IDs, UPNs, domains, tokens, or non-public institution data.
+          required: true
