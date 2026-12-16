@@ -1,0 +1,87 @@
+name: Weekly Trailwright PR & Governance Monitor
+
+on:
+  schedule:
+    # Every Monday at 13:00 UTC (08:00/09:00 US Eastern)
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  weekly-monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run deterministic Trailwright checks
+        id: checks
+        continue-on-error: true
+        run: npm run check
+
+      - name: Audit open PRs and review freshness
+        id: audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OPEN_PRS=$(gh pr list --repo "${{ github.repository }}" --state open --json number,title,url,createdAt --jq 'length')
+          echo "open_prs=${OPEN_PRS}" >> "$GITHUB_OUTPUT"
+
+          STALE_COUNT=$(node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
+            let stale = 0;
+            function walk(dir) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const p = path.join(dir, ent.name);
+                if (ent.isDirectory()) walk(p);
+                else if (ent.name.endsWith(".md")) {
+                  const m = fs.readFileSync(p, "utf8").match(/last_reviewed:\s*"(\d{4}-\d{2}-\d{2})"/);
+                  if (m && Date.parse(m[1]) < cutoff) stale++;
+                }
+              }
+            }
+            walk("src/content/docs");
+            console.log(stale);
+          ')
+          echo "stale_docs=${STALE_COUNT}" >> "$GITHUB_OUTPUT"
+
+          LIVE_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://judeper.github.io/solutions/)
+          echo "live_status=${LIVE_STATUS}" >> "$GITHUB_OUTPUT"
+
+      - name: Report findings via GitHub Issue if action needed
+        if: steps.checks.outcome != 'success' || steps.audit.outputs.open_prs != '0' || steps.audit.outputs.stale_docs != '0' || steps.audit.outputs.live_status != '200'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Weekly Trailwright Monitor: Action Needed"
+          BODY=$(cat <<EOF
+          Automated Monday governance check for **${{ github.repository }}**:
+
+          - **Deterministic \`npm run check\`:** ${{ steps.checks.outcome }}
+          - **Open Pull Requests:** ${{ steps.audit.outputs.open_prs }}
+          - **Docs with \`last_reviewed\` > 90 days:** ${{ steps.audit.outputs.stale_docs }}
+          - **Live site \`/solutions/\` HTTP status:** ${{ steps.audit.outputs.live_status }}
+          - **Workflow run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EOF
+          )
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open --search "in:title \"${TITLE}\"" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "${{ github.repository }}" --body "$BODY"
+          else
+            gh issue create --repo "${{ github.repository }}" --title "$TITLE" --body "$BODY"
+          fi

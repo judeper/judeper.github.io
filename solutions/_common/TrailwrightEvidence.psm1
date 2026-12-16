@@ -149,7 +149,7 @@ function Get-TrailwrightPowerPlatformBapData {
     $out = [ordered]@{ environments = @(); dlp_policies = @() }
 
     if ($IncludeEnvironments) {
-        $envResp = Invoke-RestMethod -Method GET -Uri 'https://api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/environments?api-version=2023-06-01' -Headers $headers -ErrorAction Stop
+        $envResp = Invoke-RestMethod -Method GET -Uri 'https://api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/environments?api-version=2023-06-01' -Headers $headers -MaximumRetryCount 3 -RetryIntervalSec 3 -ErrorAction Stop
         $out.environments = @($envResp.value | ForEach-Object {
             $props = $_.properties
             $govLevel = if ($props -and $props.PSObject.Properties['governanceConfiguration'] -and $props.governanceConfiguration) {
@@ -171,7 +171,7 @@ function Get-TrailwrightPowerPlatformBapData {
     }
 
     if ($IncludeDlpPolicies) {
-        $dlpResp = Invoke-RestMethod -Method GET -Uri 'https://api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/apiPolicies?api-version=2021-04-01' -Headers $headers -ErrorAction Stop
+        $dlpResp = Invoke-RestMethod -Method GET -Uri 'https://api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/apiPolicies?api-version=2021-04-01' -Headers $headers -MaximumRetryCount 3 -RetryIntervalSec 3 -ErrorAction Stop
         $dlpItems = if ($dlpResp -and $dlpResp.PSObject.Properties['value']) { @($dlpResp.value) } else { @() }
         $out.dlp_policies = @($dlpItems | ForEach-Object {
             $props = if ($_.PSObject.Properties['properties'] -and $_.properties) { $_.properties } else { $_ }
