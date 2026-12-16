@@ -55,14 +55,63 @@ function Write-TrailwrightEvidence {
         [Parameter(Mandatory)][object[]]$SummaryRows,
         [string[]]$ModuleNames = @(),
         [string[]]$ExtraRedactValues = @(),
+        [string]$CollectorVersion = '2.0.0',
+        [string]$ApiVersion = 'mixed-v1.0',
+        [string]$QueryScope = 'bounded-readonly-snapshot',
+        [Nullable[datetime]]$StartedUtc = $null,
+        [Nullable[int]]$ItemsSeen = $null,
+        [Nullable[int]]$ItemsEmitted = $null,
+        [int]$PagesRead = 1,
+        [int]$RetryCount = 0,
+        [int]$ItemsSkipped = 0,
+        [string[]]$Errors = @(),
+        [switch]$PaginationUnresolved,
+        [switch]$PermissionDenied,
         [switch]$DryRun
     )
 
     $slugDir = Join-Path $OutputRoot $Slug
     New-Item -ItemType Directory -Force -Path $slugDir | Out-Null
 
-    $executedUtc = (Get-Date).ToUniversalTime().ToString('o')
-    $executedDate = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
+    $completedDt = (Get-Date).ToUniversalTime()
+    $startedDt = if ($StartedUtc) { $StartedUtc.Value.ToUniversalTime() } else { $completedDt }
+    $executedUtc = $completedDt.ToString('o')
+    $startedUtcStr = $startedDt.ToString('o')
+    $executedDate = $completedDt.ToString('yyyy-MM-dd')
+    $runId = [guid]::NewGuid().ToString()
+
+    $sourceCommit = 'unknown'
+    try {
+        $gitSha = (& git -C $PSScriptRoot rev-parse --short HEAD 2>$null)
+        if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($gitSha)) {
+            $sourceCommit = $gitSha.Trim()
+        }
+    } catch { }
+
+    $emittedCount = if ($null -ne $ItemsEmitted) { [int]$ItemsEmitted } else { @($SummaryRows).Count }
+    $seenCount = if ($null -ne $ItemsSeen) { [int]$ItemsSeen } else { $emittedCount + $ItemsSkipped }
+    $errorList = @($Errors | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+
+    # Enforce evidence completeness invariant:
+    # Never report 'complete' when DryRun is set, pagination is unresolved, a permission failed,
+    # items were skipped, errors occurred, or explicit completeness counters were not supplied.
+    $explicitCoverage = ($null -ne $ItemsSeen)
+    if ($DryRun) {
+        $coverageStatus = 'unknown'
+        $coverageNote = 'Dry-run fixture execution; no live tenant API calls were made.'
+    } elseif ($errorList.Count -gt 0 -and $emittedCount -eq 0) {
+        $coverageStatus = 'failed'
+        $coverageNote = 'Collection failed with errors and emitted zero summary rows.'
+    } elseif ($PaginationUnresolved -or $PermissionDenied -or $ItemsSkipped -gt 0 -or $errorList.Count -gt 0) {
+        $coverageStatus = 'partial'
+        $coverageNote = 'Partial visibility: unresolved pagination, permission restriction, skipped items, or non-fatal errors occurred.'
+    } elseif (-not $explicitCoverage) {
+        $coverageStatus = 'partial'
+        $coverageNote = 'Bounded snapshot collector: explicit full-tenant pagination counters were not asserted.'
+    } else {
+        $coverageStatus = 'complete'
+        $coverageNote = 'Explicitly bounded query scope completed with zero unresolved pages, skipped items, or errors.'
+    }
 
     $modVersions = @{}
     foreach ($m in $ModuleNames) {
@@ -74,13 +123,34 @@ function Write-TrailwrightEvidence {
     }
 
     $envelope = [ordered]@{
+        schema_version              = '2.0'
+        run_id                      = $runId
         slug                        = $Slug
+        started_utc                 = $startedUtcStr
+        completed_utc               = $executedUtc
         executed_utc                = $executedUtc
         executed_date               = $executedDate
+        collector_version           = $CollectorVersion
+        source_commit               = $sourceCommit
+        api_version                 = $ApiVersion
+        query_scope                 = $QueryScope
         scenario                    = $Scenario
         dry_run                     = [bool]$DryRun
         readonly_mode               = $true
         no_compliance_determination = $true
+        redaction_policy_version    = '1.0-allowlist-pii-regex'
+        coverage                    = [ordered]@{
+            coverage_status       = $coverageStatus
+            coverage_note         = $coverageNote
+            items_seen            = $seenCount
+            items_emitted         = $emittedCount
+            pages_read            = $PagesRead
+            retry_count           = $RetryCount
+            items_skipped         = $ItemsSkipped
+            pagination_unresolved = [bool]$PaginationUnresolved
+            permission_denied     = [bool]$PermissionDenied
+            errors                = $errorList
+        }
         pwsh_version                = $PSVersionTable.PSVersion.ToString()
         module_versions             = $modVersions
         data                        = $RawData
@@ -107,13 +177,30 @@ function Write-TrailwrightEvidence {
     }
 
     $manifest = [ordered]@{
+        schema_version              = '2.0'
+        run_id                      = $runId
         slug                        = $Slug
+        started_utc                 = $startedUtcStr
+        completed_utc               = $executedUtc
         executed_utc                = $executedUtc
         executed_date               = $executedDate
+        collector_version           = $CollectorVersion
+        source_commit               = $sourceCommit
+        api_version                 = $ApiVersion
+        query_scope                 = $QueryScope
         scenario                    = $Scenario
         dry_run                     = [bool]$DryRun
         readonly_mode               = $true
         no_compliance_determination = $true
+        redaction_policy_version    = '1.0-allowlist-pii-regex'
+        coverage_status             = $coverageStatus
+        coverage_note               = $coverageNote
+        items_seen                  = $seenCount
+        items_emitted               = $emittedCount
+        pages_read                  = $PagesRead
+        retry_count                 = $RetryCount
+        items_skipped               = $ItemsSkipped
+        errors                      = $errorList
         badge_text                  = if ($DryRun) {
             "Dry-run self-test only (executed $executedDate; synthetic fixture; not lab-validated)"
         } else {
@@ -124,15 +211,17 @@ function Write-TrailwrightEvidence {
     [System.IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 6), [System.Text.UTF8Encoding]::new($false))
 
     return [pscustomobject]@{
-        Slug          = $Slug
-        OutputDir     = $slugDir
-        ExecutedDate  = $executedDate
-        DryRun        = [bool]$DryRun
-        BadgeText     = $manifest.badge_text
-        RawJson       = $rawJsonPath
-        SanitizedJson = $sanitizedJsonPath
-        SummaryCsv    = $csvPath
-        ManifestJson  = $manifestPath
+        Slug           = $Slug
+        RunId          = $runId
+        CoverageStatus = $coverageStatus
+        OutputDir      = $slugDir
+        ExecutedDate   = $executedDate
+        DryRun         = [bool]$DryRun
+        BadgeText      = $manifest.badge_text
+        RawJson        = $rawJsonPath
+        SanitizedJson  = $sanitizedJsonPath
+        SummaryCsv     = $csvPath
+        ManifestJson   = $manifestPath
     }
 }
 

@@ -54,3 +54,7 @@ pwsh -NoProfile -File solutions/copilot-agent-inventory/Invoke-CopilotAgentInven
 
 - **Pagination awareness:** Both `/applications` and `/servicePrincipals` use `$top=100` for fast baseline sampling; large enterprise tenants with more than 100 entries should page via `@odata.nextLink`.
 - **Related guidance:** [Microsoft Agent 365 Governance](/agents/agent-365-governance/) · [Agents Pillar 2: Management](/agents/pillar-2-management/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

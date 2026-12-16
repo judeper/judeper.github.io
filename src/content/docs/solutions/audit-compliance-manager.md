@@ -58,3 +58,7 @@ pwsh -NoProfile -File solutions/audit-compliance-manager/Invoke-AuditComplianceC
 - **EXO vs. IPPS cmdlet shadowing:** Always connect `Connect-IPPSSession` with `-CommandName` limited to Purview cmdlets so IPPS does not shadow Exchange Online's `Get-AdminAuditLogConfig` (which can otherwise report `UnifiedAuditLogIngestionEnabled = False`).
 - **Non-user audit retention limit:** Microsoft Purview custom audit retention policies govern supported audit record types subject to licensing; non-user records remain subject to Microsoft's documented retention boundaries.
 - **Related guidance:** [Purview Audit Retention](/foundation/controls/purview-audit-retention/) · [Agents Pillar 3: Reporting](/agents/pillar-3-reporting/) · [Solutions Roadmap](/solutions/roadmap/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

@@ -53,3 +53,7 @@ pwsh -NoProfile -File solutions/cowork-edge-browser-policy-check/Invoke-CoworkEd
 
 - **Transparent scope reporting:** Because browser governance requires explicit Intune Graph scopes (`DeviceManagementConfiguration.Read.All`, `DeviceManagementApps.Read.All`) and Intune licensing, the script explicitly reports `scope-or-license-bounded` rather than misreporting `0` policies as a clean state.
 - **Related guidance:** [Cowork Edge Browser Controls](/workplace/pillar-2-security/cowork-edge-browser-controls/) · [Copilot Cowork Governance Delta](/workplace/cowork-governance-delta/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

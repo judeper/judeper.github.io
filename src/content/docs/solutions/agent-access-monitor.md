@@ -55,3 +55,7 @@ pwsh -NoProfile -File solutions/agent-access-monitor/Invoke-AgentAccessMonitor.p
 - **Power Platform DLP vs. Purview DLP:** Connector DLP policies returned by BAP `apiPolicies` govern connector data-flow boundaries in Power Platform and Copilot Studio; they are separate from Microsoft Purview DLP policies.
 - **Native PowerShell 7 execution:** Using `Az.Accounts` + BAP REST API avoids legacy `Microsoft.PowerApps.Administration.PowerShell` compatibility issues on PowerShell 7.6.
 - **Related guidance:** [Agents Pillar 1: Security](/agents/pillar-1-security/) · [Microsoft Agent 365 Governance](/agents/agent-365-governance/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

@@ -43,3 +43,7 @@ pwsh -NoProfile -File solutions/agent-365-lifecycle-governance/Invoke-Agent365Li
 ## Related Guidance
 
 - [Environment Lifecycle Management Audit](/solutions/environment-lifecycle-management/) · [Solutions Roadmap](/solutions/roadmap/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

@@ -53,3 +53,7 @@ pwsh -NoProfile -File solutions/m365-copilot-license-access-audit/Invoke-Copilot
 
 - **Least-privilege scope fallback:** If your Graph token does not hold `AccessReview.Read.All` or the tenant lacks Entra ID Governance P2, the script records the exact `Forbidden` boundary without failing the SKU and licensed-user snapshot.
 - **Related guidance:** [Workplace Pillar 1: Readiness](/workplace/pillar-1-readiness/) · [Solutions Roadmap](/solutions/roadmap/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

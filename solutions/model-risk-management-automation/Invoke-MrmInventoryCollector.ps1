@@ -1,11 +1,14 @@
 #Requires -Version 7.0
 <#
 .SYNOPSIS
-  Read-only model risk management (MRM / SR 11-7) inventory & control evidence collector (Wave 3.6).
+  Read-only model risk management (MRM) inventory & control evidence collector (Wave 3.6).
 .DESCRIPTION
-  Collects read-only MRM inventory inputs across Entra app registrations (owner coverage),
+  Collects read-only MRM-style inventory inputs across Entra app registrations (owner coverage),
   Conditional Access policy state, and Power Platform Managed Environment + DLP coverage to support
-  US FSI model inventory and validation workflows. Makes NO tenant writes and NO compliance determination.
+  firm-owned AI governance workflows. Note: OCC Bulletin 2026-13 / Federal Reserve SR 26-2 / FDIC FIL-15-2026
+  (April 17, 2026) superseded SR 11-7 and expressly exclude generative and agentic AI models; institutions
+  applying MRM-style inventory practices to agents do so as an internal risk-governance choice.
+  Makes NO tenant writes and NO compliance determination.
 #>
 
 [CmdletBinding()]

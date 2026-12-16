@@ -56,3 +56,7 @@ pwsh -NoProfile -File solutions/m365-copilot-audit-retention-check/Invoke-Copilo
 - **Prompt privacy by design:** The script discards record payloads and records only the integer count so sensitive prompt/response text never enters governance evidence bundles.
 - **Bulk export guidance:** `Search-UnifiedAuditLog` with `-ResultSize 100` is intended as a lightweight ingestion heartbeat; for large-scale archival exports, Microsoft recommends the Office 365 Management Activity API or Microsoft Graph `auditLogQuery`.
 - **Related guidance:** [Purview Audit Retention](/foundation/controls/purview-audit-retention/) · [Workplace Pillar 3: Compliance](/workplace/pillar-3-compliance/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

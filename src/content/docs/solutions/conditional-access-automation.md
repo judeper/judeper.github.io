@@ -57,3 +57,7 @@ pwsh -NoProfile -File solutions/conditional-access-automation/Invoke-Conditional
 - **Baseline visibility, not enforcement:** Detecting `0` legacy-auth block policies in the lab snapshot is an expected operational observation illustrating why periodic read-only drift checks are useful before tightening policies via change control.
 - **Emergency access exclusions:** Always verify break-glass / emergency access account exclusions before deploying or modifying Conditional Access policies.
 - **Related guidance:** [Agents Pillar 1: Security](/agents/pillar-1-security/) · [Workplace Pillar 2: Security](/workplace/pillar-2-security/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

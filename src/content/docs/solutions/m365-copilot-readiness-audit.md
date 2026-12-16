@@ -55,3 +55,7 @@ pwsh -NoProfile -File solutions/m365-copilot-readiness-audit/Invoke-CopilotReadi
 - **Demo vs. production SKU strings:** Inspect `subscribed_sku_count` and full `subscribedSkus` in your tenant when mapping custom, trial, or developer SKU part numbers.
 - **Oversharing governance:** Tenant-level SharePoint settings (`/admin/sharepoint/settings`) are a starting baseline; site-level oversharing remediation should be paired with SharePoint Advanced Management (SAM) / Data Access Governance reports.
 - **Related guidance:** [Workplace Pillar 1: Readiness](/workplace/pillar-1-readiness/) · [SharePoint Restricted Content Discovery](/workplace/pillar-2-security/sharepoint-restricted-content-discovery/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

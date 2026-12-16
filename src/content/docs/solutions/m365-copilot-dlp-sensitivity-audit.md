@@ -54,3 +54,7 @@ pwsh -NoProfile -File solutions/m365-copilot-dlp-sensitivity-audit/Invoke-Copilo
 - **Known Microsoft Purview DLP boundaries:** Purview DLP for Microsoft 365 Copilot location does not scan files uploaded directly into prompts, and external-email grounding blocks are not supported for Microsoft 365 Copilot Cowork.
 - **`ExchangeOnlineManagement 3.10.1` note:** `Connect-IPPSSession` omits `-Device` outside Cloud Shell; pass `-DisableWAM` with `-UserPrincipalName` on Corp-joined Windows workstations so Windows WAM does not silently sign in with a corporate identity.
 - **Related guidance:** [Copilot Cowork DLP Direct-Upload Limitation](/workplace/cowork-dlp-direct-upload-limitation/) · [Copilot Cowork Governance Delta](/workplace/cowork-governance-delta/)
+## What This Proves / What This Does Not Prove
+
+- **What this proves:** Point-in-time read-only configuration metadata returned by documented Microsoft APIs within the authenticated principal's visible scope, paired with SHA-256 file integrity hashes and v2.0 coverage metadata (TrailwrightEvidence.psm1).
+- **What this does not prove:** Complete tenant-wide coverage beyond bounded query scopes (coverage_status: partial unless full pagination is resolved), runtime enforcement effectiveness, absence of unmanaged or shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the institution's responsibility.

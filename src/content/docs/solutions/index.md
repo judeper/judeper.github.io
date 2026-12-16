@@ -3,11 +3,19 @@ title: Lab-Validated US FSI Solutions
 description: Phase 3 lab-validated governance solutions for Copilot Studio, Microsoft Agent 365, Microsoft 365 Copilot, and Copilot Cowork.
 page_kind: hub
 cutoff_date: "2026-12-13"
-last_reviewed: "2026-12-15"
+last_reviewed: "2026-12-16"
 claim_bearing: false
 ---
 
 All technical solutions published here are **read-only**, executed interactively in a dedicated synthetic GA commercial tenant, backed by sanitized JSON/CSV outputs and SHA-256 manifests, and make **no compliance determination**.
+
+## Evidence Completeness Contract (Schema v2.0) & Examiner Boundaries
+
+Every collector invokes `solutions/_common/TrailwrightEvidence.psm1`, which writes a normalized v2.0 manifest (`run_id`, `started_utc`, `completed_utc`, `collector_version`, `source_commit`, `api_version`, `query_scope`, `items_seen`, `items_emitted`, `pages_read`, `retry_count`, `items_skipped`, `errors`, `redaction_policy_version`, `coverage_status`, and SHA-256 file hashes).
+
+- **Strict completeness invariant:** `coverage_status` is **never** emitted as `complete` when pagination is unresolved, a permission fails, items are skipped, errors occur, or a collector runs as a bounded snapshot (`$top=100`). Bounded collectors report `partial`; dry-run fixtures report `unknown`.
+- **What these collectors prove:** Point-in-time configuration state returned by documented read-only APIs for the authenticated principal's visible scope, plus cryptographic file integrity against the recorded SHA-256 manifest.
+- **What these collectors do NOT prove:** Full-tenant completeness across unpaginated or permission-restricted objects, runtime enforcement effectiveness, absence of unmanaged/shadow agents, or regulatory compliance. Legal applicability and supervisory conclusions remain the regulated institution's responsibility.
 
 ## Wave 3.1 Flagship Solutions (Lab-Tested 2026-12-15)
 
@@ -49,52 +57,52 @@ All technical solutions published here are **read-only**, executed interactively
 | [Agent 365 Lifecycle Governance](/solutions/agent-365-lifecycle-governance/) | Ownerless Entra application registrations + unmanaged Power Platform environment lifecycle inventory | Lab-tested (2026-12-15) |
 | [Agent Communication Restriction Detector](/solutions/agent-communication-restriction-detector/) | Power Platform connector DLP block coverage + Entra `authorizationPolicy` guest invite posture | Lab-tested (2026-12-15) |
 
-## Wave 3.4 Solutions — Copilot Studio, RAG & Content Moderation (Lab-Tested 2026-12-15)
+## Wave 3.4 Solutions — Copilot Studio, RAG & Content Moderation (Lab-Tested 2026-12-16)
 
 | Solution | Scope | Status |
 |---|---|---|
-| [Action Confirmation Auditor](/solutions/action-confirmation-auditor/) | Power Platform BAP connector DLP segregation + Entra CA MFA grant controls | Lab-tested (2026-12-15) |
-| [Agent Knowledge Source Scanner](/solutions/agent-knowledge-source-scanner/) | Graph v1.0 SharePoint tenant sharing + site grounding exposure | Lab-tested (2026-12-15) |
-| [Content Moderation Monitor](/solutions/content-moderation-monitor/) | Purview DLP policies, sensitivity labels + Power Platform connector DLP | Lab-tested (2026-12-15) |
-| [File Upload Security Audit](/solutions/file-upload-security/) | SharePoint sharing/unmanaged-sync + Intune MAM policy audit | Lab-tested (2026-12-15) |
-| [Generative AI Config Auditor](/solutions/generative-ai-config-auditor/) | Power Platform Managed Environments, DLP + Copilot/AI subscribed SKUs | Lab-tested (2026-12-15) |
-| [HITL Workflow Governance Audit](/solutions/hitl-workflow-governance/) | Entra directory roles + ID Governance access-review definitions | Lab-tested (2026-12-15) |
-| [RAG Source Validator](/solutions/rag-source-validator/) | SharePoint grounding sharing posture + Purview sensitivity label coverage | Lab-tested (2026-12-15) |
-| [Work IQ Usage Detection](/solutions/work-iq-usage-detection/) | EXO unified audit ingestion, 24h `CopilotInteraction` count (zero prompt text) + Copilot SKUs | Lab-tested (2026-12-15) |
+| [Action Confirmation Auditor](/solutions/action-confirmation-auditor/) | Power Platform BAP connector DLP segregation + Entra CA MFA grant controls | Lab-tested (2026-12-16) |
+| [Agent Knowledge Source Scanner](/solutions/agent-knowledge-source-scanner/) | Graph v1.0 SharePoint tenant sharing + site grounding exposure | Lab-tested (2026-12-16) |
+| [Content Moderation Monitor](/solutions/content-moderation-monitor/) | Purview DLP policies, sensitivity labels + Power Platform connector DLP | Lab-tested (2026-12-16) |
+| [File Upload Security Audit](/solutions/file-upload-security/) | SharePoint sharing/unmanaged-sync + Intune MAM policy audit | Lab-tested (2026-12-16) |
+| [Generative AI Config Auditor](/solutions/generative-ai-config-auditor/) | Power Platform Managed Environments, DLP + Copilot/AI subscribed SKUs | Lab-tested (2026-12-16) |
+| [HITL Workflow Governance Audit](/solutions/hitl-workflow-governance/) | Entra directory roles + ID Governance access-review definitions | Lab-tested (2026-12-16) |
+| [RAG Source Validator](/solutions/rag-source-validator/) | SharePoint grounding sharing posture + Purview sensitivity label coverage | Lab-tested (2026-12-16) |
+| [Work IQ Usage Detection](/solutions/work-iq-usage-detection/) | EXO unified audit ingestion, 24h `CopilotInteraction` count (zero prompt text) + Copilot SKUs | Lab-tested (2026-12-16) |
 
-## Wave 3.5 Solutions — Billing, Analytics, Drift & SoD (Lab-Tested 2026-12-15)
-
-| Solution | Scope | Status |
-|---|---|---|
-| [Agent Cost Reporting](/solutions/agent-cost-reporting/) | Graph v1.0 subscribed SKU consumption + Power Platform environment footprint | Lab-tested (2026-12-15) |
-| [Copilot Billing Governance](/solutions/copilot-billing-governance/) | Subscribed SKU capability status + unassigned seat-capacity analysis | Lab-tested (2026-12-15) |
-| [Copilot Studio Analytics](/solutions/copilot-studio-analytics/) | Power Platform Prod vs. Non-Prod tier breakdown + Entra app baseline | Lab-tested (2026-12-15) |
-| [Compliance Dashboard Rollup](/solutions/compliance-dashboard/) | Cross-plane Entra CA, Power Platform Managed/DLP + EXO unified audit rollup | Lab-tested (2026-12-15) |
-| [Deny Event Correlation Report](/solutions/deny-event-correlation-report/) | Entra CA block policies + Power Platform DLP blocked-connector posture | Lab-tested (2026-12-15) |
-| [Scope Drift Monitor](/solutions/scope-drift-monitor/) | Graph v1.0 OAuth2 `AllPrincipals` consents + high-privilege scope sprawl | Lab-tested (2026-12-15) |
-| [Segregation of Duties Detector](/solutions/segregation-detector/) | Entra directory-role overlap (aggregate multi-role counts; zero PII) | Lab-tested (2026-12-15) |
-
-## Wave 3.6 Solutions — Intake, Registry, MRM & Pipelines (Lab-Tested 2026-12-15)
+## Wave 3.5 Solutions — Billing, Analytics, Drift & SoD (Lab-Tested 2026-12-16)
 
 | Solution | Scope | Status |
 |---|---|---|
-| [Agent Eligibility Gateway](/solutions/agent-eligibility-gateway/) | Managed Environment + security-group boundary prerequisites + enabled SKUs | Lab-tested (2026-12-15) |
-| [Agent Intake Audit](/solutions/agent-intake/) | Newly registered Entra apps (last 90d) + Power Platform environment intake | Lab-tested (2026-12-15) |
-| [Agent Observability Foundation](/solutions/agent-observability-foundation/) | EXO unified audit, Purview custom audit retention + Graph service announcements | Lab-tested (2026-12-15) |
-| [Agent Registry Automation](/solutions/agent-registry-automation/) | Cross-plane Entra apps, service principals + Power Platform catalog snapshot | Lab-tested (2026-12-15) |
-| [Cross-Solution Integration Check](/solutions/cross-solution-integration/) | Cryptographic SHA-256 verifier across all Trailwright solution evidence manifests | Lab-tested (2026-12-15) |
-| [Model Risk Management Automation](/solutions/model-risk-management-automation/) | SR 11-7 / MRM inventory inputs across app ownership, CA + Managed Environments | Lab-tested (2026-12-15) |
-| [Pipeline Governance Cleanup Audit](/solutions/pipeline-governance-cleanup/) | Trial, Developer, Sandbox & Default unmanaged non-production hygiene | Lab-tested (2026-12-15) |
+| [Agent Cost Reporting](/solutions/agent-cost-reporting/) | Graph v1.0 subscribed SKU consumption + Power Platform environment footprint | Lab-tested (2026-12-16) |
+| [Copilot Billing Governance](/solutions/copilot-billing-governance/) | Subscribed SKU capability status + unassigned seat-capacity analysis | Lab-tested (2026-12-16) |
+| [Copilot Studio Analytics](/solutions/copilot-studio-analytics/) | Power Platform Prod vs. Non-Prod tier breakdown + Entra app baseline | Lab-tested (2026-12-16) |
+| [Compliance Dashboard Rollup](/solutions/compliance-dashboard/) | Cross-plane Entra CA, Power Platform Managed/DLP + EXO unified audit rollup | Lab-tested (2026-12-16) |
+| [Deny Event Correlation Report](/solutions/deny-event-correlation-report/) | Entra CA block policies + Power Platform DLP blocked-connector posture | Lab-tested (2026-12-16) |
+| [Scope Drift Monitor](/solutions/scope-drift-monitor/) | Graph v1.0 OAuth2 `AllPrincipals` consents + high-privilege scope sprawl | Lab-tested (2026-12-16) |
+| [Segregation of Duties Detector](/solutions/segregation-detector/) | Entra directory-role overlap (aggregate multi-role counts; zero PII) | Lab-tested (2026-12-16) |
 
-## Wave 3.7 Solutions — Testing, DR, Eval & Restrictions (Lab-Tested 2026-12-15)
+## Wave 3.6 Solutions — Intake, Registry, MRM & Pipelines (Lab-Tested 2026-12-16)
 
 | Solution | Scope | Status |
 |---|---|---|
-| [Conflict-of-Interest (COI) Testing Readiness](/solutions/coi-testing/) | Power Platform security-group isolation + Purview DLP segmentation readiness | Lab-tested (2026-12-15) |
-| [DR Testing Framework Readiness](/solutions/dr-testing-framework/) | Power Platform regional distribution + Purview retention resilience baseline | Lab-tested (2026-12-15) |
-| [Early Release Validation](/solutions/early-release-validation/) | Message Center major/action-required changes + non-prod validation environments | Lab-tested (2026-12-15) |
-| [Eval Gate Readiness Check](/solutions/eval-gate/) | Pre-release control gate across CA, Managed Environments + connector DLP | Lab-tested (2026-12-15) |
-| [Hallucination Tracker Readiness](/solutions/hallucination-tracker/) | Unified audit, Purview custom retention + SharePoint grounding scope readiness | Lab-tested (2026-12-15) |
+| [Agent Eligibility Gateway](/solutions/agent-eligibility-gateway/) | Managed Environment + security-group boundary prerequisites + enabled SKUs | Lab-tested (2026-12-16) |
+| [Agent Intake Audit](/solutions/agent-intake/) | Newly registered Entra apps (last 90d) + Power Platform environment intake | Lab-tested (2026-12-16) |
+| [Agent Observability Foundation](/solutions/agent-observability-foundation/) | EXO unified audit, Purview custom audit retention + Graph service announcements | Lab-tested (2026-12-16) |
+| [Agent Registry Automation](/solutions/agent-registry-automation/) | Cross-plane Entra apps, service principals + Power Platform catalog snapshot | Lab-tested (2026-12-16) |
+| [Cross-Solution Integration Check](/solutions/cross-solution-integration/) | Cryptographic SHA-256 verifier across all Trailwright solution evidence manifests | Lab-tested (2026-12-16) |
+| [Model Risk Management Automation](/solutions/model-risk-management-automation/) | MRM-style inventory inputs across app ownership, CA + Managed Environments (firm-owned governance choice; OCC 2026-13 / SR 26-2 exclude GenAI) | Lab-tested (2026-12-16) |
+| [Pipeline Governance Cleanup Audit](/solutions/pipeline-governance-cleanup/) | Trial, Developer, Sandbox & Default unmanaged non-production hygiene | Lab-tested (2026-12-16) |
+
+## Wave 3.7 Solutions — Testing, DR, Eval & Restrictions (Lab-Tested 2026-12-16)
+
+| Solution | Scope | Status |
+|---|---|---|
+| [Conflict-of-Interest (COI) Testing Readiness](/solutions/coi-testing/) | Power Platform security-group isolation + Purview DLP segmentation readiness | Lab-tested (2026-12-16) |
+| [DR Testing Framework Readiness](/solutions/dr-testing-framework/) | Power Platform regional distribution + Purview retention resilience baseline | Lab-tested (2026-12-16) |
+| [Early Release Validation](/solutions/early-release-validation/) | Message Center major/action-required changes + non-prod validation environments | Lab-tested (2026-12-16) |
+| [Eval Gate Readiness Check](/solutions/eval-gate/) | Pre-release control gate across CA, Managed Environments + connector DLP | Lab-tested (2026-12-16) |
+| [Hallucination Tracker Readiness](/solutions/hallucination-tracker/) | Unified audit, Purview custom retention + SharePoint grounding scope readiness | Lab-tested (2026-12-16) |
 | [MIME-Type Restrictions Audit](/solutions/mime-type-restrictions/) | SharePoint excluded sync extensions + Intune device configuration profiles | Lab-tested (2026-12-15) |
 
 All **46 Project Trailwright solutions** (41 surviving `FSI-AgentGov-Solutions` + 5 net-new Microsoft 365 Copilot & Cowork solutions) are lab-tested and live. See the [Solutions Roadmap](/solutions/roadmap/) for legacy disposition and retired-stub mapping.
