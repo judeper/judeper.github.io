@@ -1,0 +1,461 @@
+# Project Trailwright — Canonical 46-Solution Cadence Register
+# Generated directly from solutions/ + src/content/docs/solutions/ (zero invented IDs).
+# Validated by scripts/check/check-schema.mjs against the live Git tree.
+
+schema_version: '1.0'
+verified_utc: '2026-12-16'
+verified_commit: d5ca2cf
+total_solutions: 46
+tier_summary:
+  T1_weekly_signal: 17
+  T2_quarterly: 22
+  T3_event_driven: 7
+solutions:
+  - solution_slug: action-confirmation-auditor
+    title: Action Confirmation Auditor
+    doc_path: src/content/docs/solutions/action-confirmation-auditor.md
+    route: /solutions/action-confirmation-auditor/
+    collector_path: solutions/action-confirmation-auditor/Invoke-ActionConfirmationAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: agent-365-lifecycle-governance
+    title: Agent 365 Lifecycle Governance
+    doc_path: src/content/docs/solutions/agent-365-lifecycle-governance.md
+    route: /solutions/agent-365-lifecycle-governance/
+    collector_path: solutions/agent-365-lifecycle-governance/Invoke-Agent365LifecycleAudit.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: agent-access-monitor
+    title: Agent Access Monitor
+    doc_path: src/content/docs/solutions/agent-access-monitor.md
+    route: /solutions/agent-access-monitor/
+    collector_path: solutions/agent-access-monitor/Invoke-AgentAccessMonitor.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: agent-communication-restriction-detector
+    title: Agent Communication Restriction Detector
+    doc_path: src/content/docs/solutions/agent-communication-restriction-detector.md
+    route: /solutions/agent-communication-restriction-detector/
+    collector_path: solutions/agent-communication-restriction-detector/Invoke-AgentCommunicationRestrictionAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: agent-cost-reporting
+    title: Agent Cost Reporting
+    doc_path: src/content/docs/solutions/agent-cost-reporting.md
+    route: /solutions/agent-cost-reporting/
+    collector_path: solutions/agent-cost-reporting/Invoke-AgentCostReporting.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: agent-eligibility-gateway
+    title: Agent Eligibility Gateway
+    doc_path: src/content/docs/solutions/agent-eligibility-gateway.md
+    route: /solutions/agent-eligibility-gateway/
+    collector_path: solutions/agent-eligibility-gateway/Invoke-AgentEligibilityGatewayAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: agent-intake
+    title: Agent Intake Audit
+    doc_path: src/content/docs/solutions/agent-intake.md
+    route: /solutions/agent-intake/
+    collector_path: solutions/agent-intake/Invoke-AgentIntakeAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: agent-knowledge-source-scanner
+    title: Agent Knowledge Source Scanner
+    doc_path: src/content/docs/solutions/agent-knowledge-source-scanner.md
+    route: /solutions/agent-knowledge-source-scanner/
+    collector_path: solutions/agent-knowledge-source-scanner/Invoke-AgentKnowledgeSourceScan.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: agent-observability-foundation
+    title: Agent Observability Foundation
+    doc_path: src/content/docs/solutions/agent-observability-foundation.md
+    route: /solutions/agent-observability-foundation/
+    collector_path: solutions/agent-observability-foundation/Invoke-AgentObservabilityFoundationAudit.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: agent-registry-automation
+    title: Agent Registry Automation
+    doc_path: src/content/docs/solutions/agent-registry-automation.md
+    route: /solutions/agent-registry-automation/
+    collector_path: solutions/agent-registry-automation/Invoke-AgentRegistrySnapshot.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: agent-sharing-access-restriction-detector
+    title: Agent Sharing & Access Restriction Detector
+    doc_path: src/content/docs/solutions/agent-sharing-access-restriction-detector.md
+    route: /solutions/agent-sharing-access-restriction-detector/
+    collector_path: solutions/agent-sharing-access-restriction-detector/Invoke-AgentSharingRestrictionAudit.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: audit-compliance-manager
+    title: Audit Compliance Manager
+    doc_path: src/content/docs/solutions/audit-compliance-manager.md
+    route: /solutions/audit-compliance-manager/
+    collector_path: solutions/audit-compliance-manager/Invoke-AuditComplianceCheck.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: coi-testing
+    title: Conflict-of-Interest (COI) Testing Readiness
+    doc_path: src/content/docs/solutions/coi-testing.md
+    route: /solutions/coi-testing/
+    collector_path: solutions/coi-testing/Invoke-CoiTestingReadiness.ps1
+    governed_surfaces: []
+    tier: T3
+    review_cadence: event-driven
+    next_review_trigger: Event-driven review when underlying platform contract, methodology, or dependency changes.
+  - solution_slug: compliance-dashboard
+    title: Compliance Dashboard Rollup
+    doc_path: src/content/docs/solutions/compliance-dashboard.md
+    route: /solutions/compliance-dashboard/
+    collector_path: solutions/compliance-dashboard/Invoke-ComplianceDashboardRollup.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: conditional-access-automation
+    title: Conditional Access Automation
+    doc_path: src/content/docs/solutions/conditional-access-automation.md
+    route: /solutions/conditional-access-automation/
+    collector_path: solutions/conditional-access-automation/Invoke-ConditionalAccessAudit.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: content-moderation-monitor
+    title: Content Moderation Monitor
+    doc_path: src/content/docs/solutions/content-moderation-monitor.md
+    route: /solutions/content-moderation-monitor/
+    collector_path: solutions/content-moderation-monitor/Invoke-ContentModerationMonitor.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: copilot-agent-inventory
+    title: Copilot Agent Inventory
+    doc_path: src/content/docs/solutions/copilot-agent-inventory.md
+    route: /solutions/copilot-agent-inventory/
+    collector_path: solutions/copilot-agent-inventory/Invoke-CopilotAgentInventory.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: copilot-billing-governance
+    title: Copilot Billing Governance
+    doc_path: src/content/docs/solutions/copilot-billing-governance.md
+    route: /solutions/copilot-billing-governance/
+    collector_path: solutions/copilot-billing-governance/Invoke-CopilotBillingGovernance.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: copilot-studio-analytics
+    title: Copilot Studio Analytics
+    doc_path: src/content/docs/solutions/copilot-studio-analytics.md
+    route: /solutions/copilot-studio-analytics/
+    collector_path: solutions/copilot-studio-analytics/Invoke-CopilotStudioAnalytics.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: cowork-edge-browser-policy-check
+    title: Cowork Edge Browser Policy Check
+    doc_path: src/content/docs/solutions/cowork-edge-browser-policy-check.md
+    route: /solutions/cowork-edge-browser-policy-check/
+    collector_path: solutions/cowork-edge-browser-policy-check/Invoke-CoworkEdgeBrowserPolicyCheck.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: credential-oversharing-detector
+    title: Credential Oversharing Detector
+    doc_path: src/content/docs/solutions/credential-oversharing-detector.md
+    route: /solutions/credential-oversharing-detector/
+    collector_path: solutions/credential-oversharing-detector/Invoke-CredentialOversharingAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: cross-solution-integration
+    title: Cross-Solution Integration Check
+    doc_path: src/content/docs/solutions/cross-solution-integration.md
+    route: /solutions/cross-solution-integration/
+    collector_path: solutions/cross-solution-integration/Invoke-CrossSolutionIntegrationCheck.ps1
+    governed_surfaces: []
+    tier: T3
+    review_cadence: event-driven
+    next_review_trigger: Event-driven review when underlying platform contract, methodology, or dependency changes.
+  - solution_slug: cross-tenant-external-sharing-governance
+    title: Cross-Tenant External Sharing Governance
+    doc_path: src/content/docs/solutions/cross-tenant-external-sharing-governance.md
+    route: /solutions/cross-tenant-external-sharing-governance/
+    collector_path: solutions/cross-tenant-external-sharing-governance/Invoke-CrossTenantExternalSharingAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: deny-event-correlation-report
+    title: Deny Event Correlation Report
+    doc_path: src/content/docs/solutions/deny-event-correlation-report.md
+    route: /solutions/deny-event-correlation-report/
+    collector_path: solutions/deny-event-correlation-report/Invoke-DenyEventCorrelationReport.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: dr-testing-framework
+    title: DR Testing Framework Readiness
+    doc_path: src/content/docs/solutions/dr-testing-framework.md
+    route: /solutions/dr-testing-framework/
+    collector_path: solutions/dr-testing-framework/Invoke-DrTestingReadiness.ps1
+    governed_surfaces: []
+    tier: T3
+    review_cadence: event-driven
+    next_review_trigger: Event-driven review when underlying platform contract, methodology, or dependency changes.
+  - solution_slug: early-release-validation
+    title: Early Release Validation
+    doc_path: src/content/docs/solutions/early-release-validation.md
+    route: /solutions/early-release-validation/
+    collector_path: solutions/early-release-validation/Invoke-EarlyReleaseValidation.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: environment-lifecycle-management
+    title: Environment Lifecycle Management Audit
+    doc_path: src/content/docs/solutions/environment-lifecycle-management.md
+    route: /solutions/environment-lifecycle-management/
+    collector_path: solutions/environment-lifecycle-management/Invoke-EnvironmentLifecycleAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: eval-gate
+    title: Eval Gate Readiness Check
+    doc_path: src/content/docs/solutions/eval-gate.md
+    route: /solutions/eval-gate/
+    collector_path: solutions/eval-gate/Invoke-EvalGateCheck.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: file-upload-security
+    title: File Upload Security Audit
+    doc_path: src/content/docs/solutions/file-upload-security.md
+    route: /solutions/file-upload-security/
+    collector_path: solutions/file-upload-security/Invoke-FileUploadSecurityAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: generative-ai-config-auditor
+    title: Generative AI Config Auditor
+    doc_path: src/content/docs/solutions/generative-ai-config-auditor.md
+    route: /solutions/generative-ai-config-auditor/
+    collector_path: solutions/generative-ai-config-auditor/Invoke-GenerativeAiConfigAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: hallucination-tracker
+    title: Hallucination Tracker Readiness
+    doc_path: src/content/docs/solutions/hallucination-tracker.md
+    route: /solutions/hallucination-tracker/
+    collector_path: solutions/hallucination-tracker/Invoke-HallucinationTrackerAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: hitl-workflow-governance
+    title: HITL Workflow Governance Audit
+    doc_path: src/content/docs/solutions/hitl-workflow-governance.md
+    route: /solutions/hitl-workflow-governance/
+    collector_path: solutions/hitl-workflow-governance/Invoke-HitlWorkflowGovernanceAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: inactivity-timeout-enforcement
+    title: Inactivity Timeout Enforcement (Audit)
+    doc_path: src/content/docs/solutions/inactivity-timeout-enforcement.md
+    route: /solutions/inactivity-timeout-enforcement/
+    collector_path: solutions/inactivity-timeout-enforcement/Invoke-InactivityTimeoutAudit.ps1
+    governed_surfaces: []
+    tier: T3
+    review_cadence: event-driven
+    next_review_trigger: Event-driven review when underlying platform contract, methodology, or dependency changes.
+  - solution_slug: m365-copilot-audit-retention-check
+    title: Microsoft 365 Copilot Audit & Retention Check
+    doc_path: src/content/docs/solutions/m365-copilot-audit-retention-check.md
+    route: /solutions/m365-copilot-audit-retention-check/
+    collector_path: solutions/m365-copilot-audit-retention-check/Invoke-CopilotAuditRetentionCheck.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: m365-copilot-dlp-sensitivity-audit
+    title: Microsoft 365 Copilot DLP & Sensitivity Audit
+    doc_path: src/content/docs/solutions/m365-copilot-dlp-sensitivity-audit.md
+    route: /solutions/m365-copilot-dlp-sensitivity-audit/
+    collector_path: solutions/m365-copilot-dlp-sensitivity-audit/Invoke-CopilotDlpSensitivityAudit.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: m365-copilot-license-access-audit
+    title: Microsoft 365 Copilot License & Access Audit
+    doc_path: src/content/docs/solutions/m365-copilot-license-access-audit.md
+    route: /solutions/m365-copilot-license-access-audit/
+    collector_path: solutions/m365-copilot-license-access-audit/Invoke-CopilotLicenseAccessAudit.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: m365-copilot-readiness-audit
+    title: Microsoft 365 Copilot Readiness Audit
+    doc_path: src/content/docs/solutions/m365-copilot-readiness-audit.md
+    route: /solutions/m365-copilot-readiness-audit/
+    collector_path: solutions/m365-copilot-readiness-audit/Invoke-CopilotReadinessAudit.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: message-center-monitor
+    title: Message Center Monitor
+    doc_path: src/content/docs/solutions/message-center-monitor.md
+    route: /solutions/message-center-monitor/
+    collector_path: solutions/message-center-monitor/Invoke-MessageCenterMonitor.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: mime-type-restrictions
+    title: MIME-Type Restrictions Audit
+    doc_path: src/content/docs/solutions/mime-type-restrictions.md
+    route: /solutions/mime-type-restrictions/
+    collector_path: solutions/mime-type-restrictions/Invoke-MimeTypeRestrictionsAudit.ps1
+    governed_surfaces: []
+    tier: T3
+    review_cadence: event-driven
+    next_review_trigger: Event-driven review when underlying platform contract, methodology, or dependency changes.
+  - solution_slug: model-risk-management-automation
+    title: Model Risk Management Automation
+    doc_path: src/content/docs/solutions/model-risk-management-automation.md
+    route: /solutions/model-risk-management-automation/
+    collector_path: solutions/model-risk-management-automation/Invoke-MrmInventoryCollector.ps1
+    governed_surfaces: []
+    tier: T3
+    review_cadence: event-driven
+    next_review_trigger: Event-driven review when underlying platform contract, methodology, or dependency changes.
+  - solution_slug: pipeline-governance-cleanup
+    title: Pipeline Governance Cleanup Audit
+    doc_path: src/content/docs/solutions/pipeline-governance-cleanup.md
+    route: /solutions/pipeline-governance-cleanup/
+    collector_path: solutions/pipeline-governance-cleanup/Invoke-PipelineGovernanceCleanupAudit.ps1
+    governed_surfaces: []
+    tier: T3
+    review_cadence: event-driven
+    next_review_trigger: Event-driven review when underlying platform contract, methodology, or dependency changes.
+  - solution_slug: rag-source-validator
+    title: RAG Source Validator
+    doc_path: src/content/docs/solutions/rag-source-validator.md
+    route: /solutions/rag-source-validator/
+    collector_path: solutions/rag-source-validator/Invoke-RagSourceValidator.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: scope-drift-monitor
+    title: Scope Drift Monitor
+    doc_path: src/content/docs/solutions/scope-drift-monitor.md
+    route: /solutions/scope-drift-monitor/
+    collector_path: solutions/scope-drift-monitor/Invoke-ScopeDriftMonitor.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.
+  - solution_slug: segregation-detector
+    title: Segregation of Duties Detector
+    doc_path: src/content/docs/solutions/segregation-detector.md
+    route: /solutions/segregation-detector/
+    collector_path: solutions/segregation-detector/Invoke-SegregationDetector.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: session-security-configurator
+    title: Session Security Configurator (Audit)
+    doc_path: src/content/docs/solutions/session-security-configurator.md
+    route: /solutions/session-security-configurator/
+    collector_path: solutions/session-security-configurator/Invoke-SessionSecurityAudit.ps1
+    governed_surfaces: []
+    tier: T2
+    review_cadence: quarterly
+    next_review_trigger: Quarterly review (or earlier on confirmed breaking API/policy/schema change).
+  - solution_slug: work-iq-usage-detection
+    title: Work IQ Usage Detection
+    doc_path: src/content/docs/solutions/work-iq-usage-detection.md
+    route: /solutions/work-iq-usage-detection/
+    collector_path: solutions/work-iq-usage-detection/Invoke-WorkIqUsageDetection.ps1
+    governed_surfaces: []
+    tier: T1
+    review_cadence: weekly-signal
+    next_review_trigger: >-
+      Weekly signal monitoring (Monday SOP); revalidate only on material Microsoft product, API,
+      evidence-schema, or US FSI regulatory change.

@@ -231,4 +231,65 @@ if (!fs.existsSync(previewRegisterPath)) {
   }
 }
 
-reportAndExit('schema', failures, `validated ${files.length} documentation files + preview-register.yml against trailwright.yml schema.`);
+// Validate canonical 46-solution cadence register against live solutions/ tree
+const cadenceRegisterPath = path.join(ROOT, 'solution-cadence-register.yml');
+if (!fs.existsSync(cadenceRegisterPath)) {
+  failures.push({
+    target: 'solution-cadence-register.yml',
+    evidence: 'Missing required solution-cadence-register.yml at repository root.',
+    rerun: 'npm run check:schema',
+  });
+} else {
+  try {
+    const cad = yamlLoad(fs.readFileSync(cadenceRegisterPath, 'utf8'));
+    const solEntries = Array.isArray(cad?.solutions) ? cad.solutions : [];
+    const actualDirs = fs
+      .readdirSync(path.join(ROOT, 'solutions'), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && d.name !== '_common')
+      .map((d) => d.name)
+      .sort();
+    const regSlugs = new Set(solEntries.map((s) => s.solution_slug));
+    const validTiers = new Set(['T1', 'T2', 'T3']);
+    for (const dir of actualDirs) {
+      if (!regSlugs.has(dir)) {
+        failures.push({
+          target: `solution-cadence-register.yml (missing "${dir}")`,
+          evidence: `Solution folder solutions/${dir}/ is missing from solution-cadence-register.yml.`,
+          rerun: 'npm run check:schema',
+        });
+      }
+    }
+    for (const s of solEntries) {
+      if (!s.solution_slug || !validTiers.has(s.tier) || !s.collector_path || !s.doc_path) {
+        failures.push({
+          target: `solution-cadence-register.yml (${s.solution_slug || 'unnamed'})`,
+          evidence: 'Every solution record requires solution_slug, tier (T1|T2|T3), collector_path, and doc_path.',
+          rerun: 'npm run check:schema',
+        });
+      } else {
+        if (!fs.existsSync(path.join(ROOT, s.collector_path))) {
+          failures.push({
+            target: `solution-cadence-register.yml (${s.collector_path})`,
+            evidence: 'Referenced collector_path does not exist in repository.',
+            rerun: 'npm run check:schema',
+          });
+        }
+        if (!fs.existsSync(path.join(ROOT, s.doc_path))) {
+          failures.push({
+            target: `solution-cadence-register.yml (${s.doc_path})`,
+            evidence: 'Referenced doc_path does not exist in repository.',
+            rerun: 'npm run check:schema',
+          });
+        }
+      }
+    }
+  } catch (err) {
+    failures.push({
+      target: 'solution-cadence-register.yml',
+      evidence: `Unable to parse solution-cadence-register.yml: ${err.message}`,
+      rerun: 'npm run check:schema',
+    });
+  }
+}
+
+reportAndExit('schema', failures, `validated ${files.length} documentation files + preview-register.yml + solution-cadence-register.yml against trailwright.yml schema.`);

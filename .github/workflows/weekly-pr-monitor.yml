@@ -96,8 +96,8 @@ jobs:
           done
           echo "broken_preview_links=${BROKEN_LINKS}" >> "$GITHUB_OUTPUT"
 
-          # Fetch Microsoft 365 Roadmap RSS digest (Copilot / Cowork / Purview / Agent 365)
-          curl -sL --max-time 20 "https://www.microsoft.com/en-us/microsoft-365/RoadmapFeatureRSS" -o /tmp/m365-roadmap.xml || true
+          # Fetch verified Microsoft 365 Roadmap RSS v2 (Copilot / Cowork / Purview / Agent 365)
+          curl -sL --max-time 25 "https://www.microsoft.com/releasecommunications/api/v2/M365/rss/" -o /tmp/m365-roadmap.xml || true
           node -e '
             const fs = require("fs");
             const xml = fs.existsSync("/tmp/m365-roadmap.xml") ? fs.readFileSync("/tmp/m365-roadmap.xml", "utf8") : "";
@@ -105,14 +105,30 @@ jobs:
             const re = /(copilot|cowork|purview|agent 365|copilot studio)/i;
             const hits = [];
             for (const it of items) {
-              const title = (it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
-              const link = (it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "";
-              const pub = (it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "";
+              const title = ((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g,"").trim();
+              const link = ((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "").trim();
+              const pub = ((it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "").trim();
+              const cats = [...it.matchAll(/<category>([\s\S]*?)<\/category>/g)].map(c => c[1].replace(/<!\[CDATA\[|\]\]>/g,"").trim()).join(", ");
               if (re.test(title) && hits.length < 15) {
-                hits.push(`- ${title.replace(/<!\[CDATA\[|\]\]>/g,"").trim()} (${pub.trim()}) — ${link.trim()}`);
+                hits.push(`- ${title} [${cats || "status-unspecified"}] (${pub}) — ${link}`);
               }
             }
-            fs.writeFileSync("/tmp/roadmap-digest.md", hits.length ? hits.join("\n") : "- (No matching Roadmap RSS items fetched)");
+            fs.writeFileSync("/tmp/roadmap-digest.md", hits.length ? hits.join("\n") : "- (No matching Roadmap RSS v2 items fetched)");
+          '
+
+          # Fetch verified OCC Bulletins RSS (US Banking Supervisory Watch — FINRA polling intentionally excluded)
+          curl -sL --max-time 20 "https://www.occ.gov/rss/occ_bulletins.xml" -o /tmp/occ-bulletins.xml || true
+          node -e '
+            const fs = require("fs");
+            const xml = fs.existsSync("/tmp/occ-bulletins.xml") ? fs.readFileSync("/tmp/occ-bulletins.xml", "utf8") : "";
+            const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]).slice(0, 8);
+            const hits = items.map(it => {
+              const title = ((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g,"").trim();
+              const link = ((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "").trim();
+              const pub = ((it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "").trim();
+              return `- ${title} (${pub}) — ${link}`;
+            });
+            fs.writeFileSync("/tmp/occ-digest.md", hits.length ? hits.join("\n") : "- (No OCC Bulletins RSS items fetched)");
           '
 
       - name: Build Risk-Weighted Decision Register
@@ -183,8 +199,11 @@ jobs:
             echo "|---|---|---|---|"
             printf "%b" "$ROWS"
             echo ""
-            echo "### Microsoft 365 Roadmap RSS Highlights (Top 15 Copilot / Cowork / Purview / Agent 365)"
+            echo "### Microsoft 365 Roadmap RSS v2 Highlights (Top 15 Copilot / Cowork / Purview / Agent 365)"
             cat /tmp/roadmap-digest.md
+            echo ""
+            echo "### OCC Bulletins RSS (Latest 8 — Human Materiality Triage Required)"
+            cat /tmp/occ-digest.md
           } | tee /tmp/weekly-digest.md >> "$GITHUB_STEP_SUMMARY"
 
           printf "%b" "$ROWS" > /tmp/decision-rows.md

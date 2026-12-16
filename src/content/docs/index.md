@@ -43,4 +43,5 @@ Project Trailwright is an independent technical reference and read-only evidence
 - [Agents](/agents/) — Copilot Studio Pillars 1–4, dated Harnesses & Evaluation Guide, and Microsoft Agent 365 core governance controls.
 - [Workplace](/workplace/) — Microsoft 365 Copilot Pillars 1–4 and the Microsoft 365 Copilot Cowork Governance Delta Guide.
 - [Solutions](/solutions/) — Lab-validated US FSI solutions and the Phase 3 roadmap.
+- [Weekly Governance Briefings](/updates/weekly/) — Monday decision briefings tracking material Microsoft 365 Copilot, Cowork, Copilot Studio, Agent 365, and US FSI regulatory changes.
 - [Retired & Out-of-Scope Index](/retired/) — Transparent record of excluded platforms, retired offline stubs, and legacy scope notices.

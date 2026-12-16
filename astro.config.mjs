@@ -48,6 +48,10 @@ export default defineConfig({
           items: [{ autogenerate: { directory: 'solutions' } }],
         },
         {
+          label: 'Weekly Updates',
+          items: [{ autogenerate: { directory: 'updates' } }],
+        },
+        {
           label: 'Retired & Scope',
           items: [{ autogenerate: { directory: 'retired' } }],
         },

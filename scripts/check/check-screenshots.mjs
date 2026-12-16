@@ -115,11 +115,11 @@ if (localImages.length > 0) {
           });
         }
       }
-      for (const strField of ['product_name', 'learn_url', 'human_visual_check_date', 'used_in_page']) {
+      for (const strField of ['product_name', 'learn_url', 'captured_date', 'ui_verified_date', 'used_in_page']) {
         if (!entry[strField] || String(entry[strField]).trim().length === 0) {
           failures.push({
             target: `${rel} (${strField})`,
-            evidence: `SHOT-01 requires non-empty "${strField}" in screenshots-manifest.json.`,
+            evidence: `Screenshot manifest requires non-empty "${strField}" (track captured_date separately from ui_verified_date).`,
             rerun: 'npm run check:screenshots',
           });
         }
@@ -149,5 +149,5 @@ if (localImages.length > 0) {
 reportAndExit(
   'screenshots',
   failures,
-  `${localImages.length} local screenshot(s) verified under SHOT-01 (REL-1 quota=0; zero external image embeds).`,
+  `${localImages.length} local screenshot(s) verified (quality-gated; zero screenshots valid; zero external image embeds).`,
 );
