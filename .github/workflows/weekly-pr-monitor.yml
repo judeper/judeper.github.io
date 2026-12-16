@@ -63,20 +63,78 @@ jobs:
           LIVE_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://judeper.github.io/solutions/)
           echo "live_status=${LIVE_STATUS}" >> "$GITHUB_OUTPUT"
 
-      - name: Report findings via GitHub Issue if action needed
-        if: steps.checks.outcome != 'success' || steps.audit.outputs.open_prs != '0' || steps.audit.outputs.stale_docs != '0' || steps.audit.outputs.live_status != '200'
+      - name: Build Risk-Weighted Decision Register
+        id: register
+        env:
+          OPEN_PRS: ${{ steps.audit.outputs.open_prs }}
+          STALE_DOCS: ${{ steps.audit.outputs.stale_docs }}
+          LIVE_STATUS: ${{ steps.audit.outputs.live_status }}
+          CHECKS_OUTCOME: ${{ steps.checks.outcome }}
+        run: |
+          CRITICAL=0
+          MATERIAL=0
+          ROWS=""
+
+          if [ "$CHECKS_OUTCOME" != "success" ]; then
+            CRITICAL=$((CRITICAL + 1))
+            ROWS="${ROWS}| **Critical** | Deterministic \`npm run check\` | \`${CHECKS_OUTCOME}\` | Block deploys; fix failing check immediately |\n"
+          else
+            ROWS="${ROWS}| Informational | Deterministic \`npm run check\` | \`success\` | No action required |\n"
+          fi
+
+          if [ "$LIVE_STATUS" != "200" ]; then
+            CRITICAL=$((CRITICAL + 1))
+            ROWS="${ROWS}| **Critical** | Live site \`/solutions/\` HTTP | \`${LIVE_STATUS}\` | Investigate GitHub Pages deployment immediately |\n"
+          else
+            ROWS="${ROWS}| Informational | Live site \`/solutions/\` HTTP | \`200\` | Healthy |\n"
+          fi
+
+          if [ "$OPEN_PRS" != "0" ]; then
+            MATERIAL=$((MATERIAL + 1))
+            ROWS="${ROWS}| **Material** | Open Pull Requests | \`${OPEN_PRS}\` | Review PRs against evidence cutoff & FINRA boundary |\n"
+          else
+            ROWS="${ROWS}| Informational | Open Pull Requests | \`0\` | Queue clear |\n"
+          fi
+
+          if [ "$STALE_DOCS" != "0" ]; then
+            MATERIAL=$((MATERIAL + 1))
+            ROWS="${ROWS}| **Material** | Docs \`last_reviewed\` > 90d | \`${STALE_DOCS}\` | Schedule freshness review against current Microsoft Learn & US FSI bulletins |\n"
+          else
+            ROWS="${ROWS}| Informational | Docs \`last_reviewed\` > 90d | \`0\` | All docs within 90-day freshness window |\n"
+          fi
+
+          echo "critical_count=${CRITICAL}" >> "$GITHUB_OUTPUT"
+          echo "material_count=${MATERIAL}" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "## Weekly Trailwright Decision Register ($(date -u +%Y-%m-%d))"
+            echo ""
+            echo "- **Critical items:** ${CRITICAL} | **Material items:** ${MATERIAL}"
+            echo ""
+            echo "| Severity | Signal | Observed | Recommended Maintainer Action |"
+            echo "|---|---|---|---|"
+            printf "%b" "$ROWS"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          printf "%b" "$ROWS" > /tmp/decision-rows.md
+
+      - name: Report Critical or Material Findings via GitHub Issue
+        if: steps.register.outputs.critical_count != '0' || steps.register.outputs.material_count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TITLE="Weekly Trailwright Monitor: Action Needed"
+          TITLE="Weekly Trailwright Decision Register: Action Needed"
+          ROWS=$(cat /tmp/decision-rows.md)
           BODY=$(cat <<EOF
-          Automated Monday governance check for **${{ github.repository }}**:
+          Automated Monday risk-weighted governance check for **${{ github.repository }}** ($(date -u +%Y-%m-%d)):
 
-          - **Deterministic \`npm run check\`:** ${{ steps.checks.outcome }}
-          - **Open Pull Requests:** ${{ steps.audit.outputs.open_prs }}
-          - **Docs with \`last_reviewed\` > 90 days:** ${{ steps.audit.outputs.stale_docs }}
-          - **Live site \`/solutions/\` HTTP status:** ${{ steps.audit.outputs.live_status }}
+          - **Critical items:** ${{ steps.register.outputs.critical_count }}
+          - **Material items:** ${{ steps.register.outputs.material_count }}
           - **Workflow run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+          | Severity | Signal | Observed | Recommended Maintainer Action |
+          |---|---|---|---|
+          ${ROWS}
           EOF
           )
           EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open --search "in:title \"${TITLE}\"" --json number --jq '.[0].number // empty')

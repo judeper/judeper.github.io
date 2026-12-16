@@ -14,6 +14,16 @@ Project Trailwright provides clean-sheet US Financial Services Institutions (FSI
 3. **Copilot Studio Agents**
 4. **Microsoft Agent 365**
 
+## Choose Your Path (3-Minute Orientation)
+
+| Your Role | Start Here | First Deliverable |
+|---|---|---|
+| **CISO / Executive Sponsor** | [Executive Overview](/foundation/executive-overview/) | One-page scope, differentiation, and assurance boundaries |
+| **AI Governance Lead** | [Control-to-Evidence Matrix](/solutions/control-evidence-matrix/) | Cross-surface control-to-script traceability with upfront limitations |
+| **Compliance / Risk / Legal** | [Firm-Owned Regulatory Mapping Worksheet](/foundation/regulatory/firm-mapping-worksheet/) | Blank 8-field institutional mapping template (preserves FINRA notice-only boundary) |
+| **Microsoft CSA / Cloud Architect** | [Lab-Validated Solutions Hub](/solutions/) | 46 read-only PowerShell 7 collectors, prerequisites, and SHA-256 evidence packs |
+| **Internal Audit / Examiner Prep** | [Pagination & Local Drift-Diff Guide](/solutions/drift-diff-and-pagination/) | Schema v2.0 completeness contract (`complete` / `partial` / `unknown`) and local drift comparator |
+
 ## Start Here (Core Guides)
 
 - [Purview Audit Retention](/foundation/controls/purview-audit-retention/) — Foundation shared control.

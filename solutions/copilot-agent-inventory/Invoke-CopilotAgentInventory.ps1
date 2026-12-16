@@ -38,6 +38,7 @@ if ($DryRun) {
     return
 }
 
+$startedUtc = (Get-Date).ToUniversalTime()
 $bap = Get-TrailwrightPowerPlatformBapData -IncludeEnvironments
 $envs = @($bap.environments)
 
@@ -46,13 +47,18 @@ if (-not $ctx) {
     throw "No active Microsoft Graph session. Run Connect-MgGraph first."
 }
 
-$appsResp = Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/v1.0/applications?$select=id,displayName,signInAudience,createdDateTime&$top=100' -ErrorAction Stop
-$apps = @($appsResp.value)
+$appsPaged = Invoke-TrailwrightGraphPagedRequest -Uri 'https://graph.microsoft.com/v1.0/applications?$select=id,displayName,signInAudience,createdDateTime&$top=100'
+$apps = @($appsPaged.items)
 $multiTenantApps = @($apps | Where-Object { $_['signInAudience'] -match 'MultipleOrgs|Personal' }).Count
 $agentNamedApps = @($apps | Where-Object { [string]($_['displayName'] ?? '') -match '(?i)agent|copilot|bot|fsi' }).Count
 
-$spResp = Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/v1.0/servicePrincipals?$select=id,displayName,servicePrincipalType&$top=100' -ErrorAction Stop
-$sps = @($spResp.value)
+$spPaged = Invoke-TrailwrightGraphPagedRequest -Uri 'https://graph.microsoft.com/v1.0/servicePrincipals?$select=id,displayName,servicePrincipalType&$top=100'
+$sps = @($spPaged.items)
+
+$totalPages = [int]$bap.pages_read + [int]$appsPaged.pages_read + [int]$spPaged.pages_read
+$totalRetries = [int]$bap.retry_count + [int]$appsPaged.retry_count + [int]$spPaged.retry_count
+$unresolved = [bool]($bap.pagination_unresolved -or $appsPaged.pagination_unresolved -or $spPaged.pagination_unresolved)
+$totalItems = $envs.Count + $apps.Count + $sps.Count
 
 $raw = @{
     environment_count               = $envs.Count
@@ -64,15 +70,23 @@ $raw = @{
 }
 
 $summary = @(
-    [pscustomobject]@{ Check = 'PowerPlatformEnvironments'; Observed = [string]$envs.Count; Note = 'Power Platform BAP Admin REST API' }
-    [pscustomobject]@{ Check = 'EntraApplicationRegistrations'; Observed = [string]$apps.Count; Note = "Multi-tenant: $multiTenantApps; Agent/Copilot-named: $agentNamedApps" }
-    [pscustomobject]@{ Check = 'EntraServicePrincipalsSampled'; Observed = [string]$sps.Count; Note = 'Graph v1.0 /servicePrincipals ($top=100)' }
+    [pscustomobject]@{ Check = 'PowerPlatformEnvironments'; Observed = [string]$envs.Count; Note = 'Power Platform BAP Admin REST API (paginated)' }
+    [pscustomobject]@{ Check = 'EntraApplicationRegistrations'; Observed = [string]$apps.Count; Note = "Multi-tenant: $multiTenantApps; Agent/Copilot-named: $agentNamedApps (paginated)" }
+    [pscustomobject]@{ Check = 'EntraServicePrincipalsSampled'; Observed = [string]$sps.Count; Note = 'Graph v1.0 /servicePrincipals (paginated)' }
 )
 
 Write-TrailwrightEvidence `
     -Slug $slug `
     -Scenario 'live-ga-tenant-copilot-agent-and-entra-app-inventory' `
     -OutputRoot $OutputRoot `
+    -StartedUtc $startedUtc `
+    -ApiVersion 'graph-v1.0+bap-2023-06-01' `
+    -QueryScope 'paginated-readonly-inventory' `
+    -ItemsSeen $totalItems `
+    -ItemsEmitted $totalItems `
+    -PagesRead $totalPages `
+    -RetryCount $totalRetries `
+    -PaginationUnresolved:$unresolved `
     -RawData $raw `
     -SummaryRows $summary `
     -ModuleNames $modules
