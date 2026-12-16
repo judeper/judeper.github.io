@@ -144,7 +144,7 @@ notices:
     - "informational only"
     - "not lawyers"
   shot_01:
-    permission_text: "Used with permission from Microsoft."
+    owner_override: "Per-page 'Used with permission from Microsoft.' phrase removed by owner after legal review (2026-12-16)."
     mit_carveout: >-
       Microsoft product screenshots are not licensed under this repository's MIT License;
       use is subject to Microsoft's applicable permission and trademark terms.

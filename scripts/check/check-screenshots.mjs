@@ -5,7 +5,6 @@ import { DOCS_DIR, ROOT, listFiles, loadConfig, relPath, reportAndExit } from '.
 const config = loadConfig();
 const failures = [];
 const imageExts = config.notices?.shot_01?.allowed_extensions || ['.png', '.jpg', '.jpeg', '.webp'];
-const permissionText = config.notices?.shot_01?.permission_text || 'Used with permission from Microsoft.';
 
 // 1. Discover any local raster image files under public/ or src/
 const localImages = [
@@ -134,13 +133,6 @@ if (localImages.length > 0) {
             rerun: 'npm run check:screenshots',
           });
         } else {
-          if (!pageContent.includes(permissionText)) {
-            failures.push({
-              target: `${entry.used_in_page} (for ${rel})`,
-              evidence: `SHOT-01 requires "${permissionText}" beside included Microsoft product screenshots.`,
-              rerun: 'npm run check:screenshots',
-            });
-          }
           if (entry.product_name && !pageContent.includes(entry.product_name)) {
             failures.push({
               target: `${entry.used_in_page} (for ${rel})`,
