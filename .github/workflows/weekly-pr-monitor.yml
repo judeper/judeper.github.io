@@ -209,10 +209,13 @@ jobs:
           printf "%b" "$ROWS" > /tmp/decision-rows.md
 
       - name: Archive Weekly Raw Digest to Private Analytics Repo
-        if: ${{ secrets.TRAILWRIGHT_ANALYTICS_PAT != '' }}
         env:
           ANALYTICS_PAT: ${{ secrets.TRAILWRIGHT_ANALYTICS_PAT }}
         run: |
+          if [ -z "$ANALYTICS_PAT" ]; then
+            echo "TRAILWRIGHT_ANALYTICS_PAT not configured; skipping private archival."
+            exit 0
+          fi
           DAY=$(date -u +%Y-%m-%d)
           git clone --depth 1 "https://x-access-token:${ANALYTICS_PAT}@github.com/judeper/trailwright-analytics.git" /tmp/tw-analytics
           mkdir -p /tmp/tw-analytics/digests
