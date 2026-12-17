@@ -9,6 +9,8 @@ claim_bearing: false
 
 **Govern Microsoft Copilot. Check the controls. Keep evidence of what you found.**
 
+> **Continuously maintained:** Automated Monday signal monitoring across Microsoft 365 Roadmap, Purview/Entra docs, and US FSI bulletins — read the **[Latest Weekly Governance Briefing →](/updates/weekly/)** *(last verified: 16 December 2026)*.
+
 Project Trailwright is an independent technical reference and read-only evidence toolkit for US Financial Services Institutions (FSIs) across four commercial governed surfaces (baseline cutoff **13 December 2026**, refreshed **16 December 2026**). It is not legal advice or a compliance determination.
 
 1. **Microsoft 365 Copilot**

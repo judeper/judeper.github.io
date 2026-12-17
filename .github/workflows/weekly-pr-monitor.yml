@@ -88,7 +88,7 @@ jobs:
           for row in $(node -e 'for (const x of JSON.parse(require("fs").readFileSync("/tmp/preview-urls.json","utf8"))) console.log(x.id+"|"+x.url);'); do
             FID="${row%%|*}"
             URL="${row#*|}"
-            CODE=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 15 "$URL" || echo "000")
+            CODE=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 15 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" "$URL" || echo "000")
             if [ "$CODE" -ge 400 ] || [ "$CODE" = "000" ]; then
               BROKEN_LINKS=$((BROKEN_LINKS + 1))
               echo "- ${FID}: HTTP ${CODE} (${URL})" >> /tmp/broken-links.txt
@@ -96,34 +96,42 @@ jobs:
           done
           echo "broken_preview_links=${BROKEN_LINKS}" >> "$GITHUB_OUTPUT"
 
-          # Fetch verified Microsoft 365 Roadmap RSS v2 (Copilot / Cowork / Purview / Agent 365)
+          # Fetch verified Microsoft 365 Roadmap RSS v2 (last 35 days, commercial cloud, Copilot / Cowork / Purview / Agent 365)
           curl -sL --max-time 25 "https://www.microsoft.com/releasecommunications/api/v2/M365/rss/" -o /tmp/m365-roadmap.xml || true
           node -e '
             const fs = require("fs");
+            const decode = (s) => s.replace(/&amp;/g, "&").replace(/&#8217;/g, "’").replace(/&#8220;/g, "“").replace(/&#8221;/g, "”").replace(/&quot;/g, "\"");
             const xml = fs.existsSync("/tmp/m365-roadmap.xml") ? fs.readFileSync("/tmp/m365-roadmap.xml", "utf8") : "";
             const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
             const re = /(copilot|cowork|purview|agent 365|copilot studio)/i;
-            const hits = [];
+            const cutoff35 = Date.now() - 35 * 24 * 60 * 60 * 1000;
+            const parsed = [];
             for (const it of items) {
-              const title = ((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g,"").trim();
+              const title = decode(((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g,"").trim());
               const link = ((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "").trim();
               const pub = ((it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "").trim();
-              const cats = [...it.matchAll(/<category>([\s\S]*?)<\/category>/g)].map(c => c[1].replace(/<!\[CDATA\[|\]\]>/g,"").trim()).join(", ");
-              if (re.test(title) && hits.length < 15) {
-                hits.push(`- ${title} [${cats || "status-unspecified"}] (${pub}) — ${link}`);
+              const ts = Date.parse(pub);
+              const cats = [...it.matchAll(/<category>([\s\S]*?)<\/category>/g)].map(c => decode(c[1].replace(/<!\[CDATA\[|\]\]>/g,"").trim()));
+              const catStr = cats.join(", ");
+              const sovereignOnly = /(GCC|GCC High|DoD)/i.test(catStr) && !/Worldwide/i.test(catStr);
+              if (re.test(title) && !sovereignOnly && !Number.isNaN(ts) && ts >= cutoff35) {
+                parsed.push({ ts, line: `- ${title} [${catStr || "status-unspecified"}] (${pub}) — ${link}` });
               }
             }
-            fs.writeFileSync("/tmp/roadmap-digest.md", hits.length ? hits.join("\n") : "- (No matching Roadmap RSS v2 items fetched)");
+            parsed.sort((a, b) => b.ts - a.ts);
+            const hits = parsed.slice(0, 15).map(x => x.line);
+            fs.writeFileSync("/tmp/roadmap-digest.md", hits.length ? hits.join("\n") : "- (No matching commercial-cloud Roadmap RSS v2 items in last 35 days)");
           '
 
           # Fetch verified OCC Bulletins RSS (US Banking Supervisory Watch — FINRA polling intentionally excluded)
           curl -sL --max-time 20 "https://www.occ.gov/rss/occ_bulletins.xml" -o /tmp/occ-bulletins.xml || true
           node -e '
             const fs = require("fs");
+            const decode = (s) => s.replace(/&amp;/g, "&").replace(/&#8217;/g, "’").replace(/&#8220;/g, "“").replace(/&#8221;/g, "”").replace(/&quot;/g, "\"");
             const xml = fs.existsSync("/tmp/occ-bulletins.xml") ? fs.readFileSync("/tmp/occ-bulletins.xml", "utf8") : "";
             const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]).slice(0, 8);
             const hits = items.map(it => {
-              const title = ((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g,"").trim();
+              const title = decode(((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g,"").trim());
               const link = ((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "").trim();
               const pub = ((it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "").trim();
               return `- ${title} (${pub}) — ${link}`;
