@@ -40,6 +40,10 @@ Code execution surfaces inside Microsoft Copilot do **not** share one isolation,
 3. **Verify Code Interpreter isolation behaviorally** in a synthetic lab: run a benign computation, attempt a harmless outbound request (confirm denial), generate an output file, and compare user-visible artifacts against Purview Audit/eDiscovery results.
 4. **Do not claim GA governance** for Python in Excel or Copilot Studio code actions until their primary-source execution profiles are verified.
 
+![Microsoft 365 admin center — Copilot Code Overview showing spending-policy coverage and Code readiness configuration checks for local Code sessions, Work IQ data, GitHub account connection, and automatic approval](/images/tw-mac-copilotcode-2026-12-16-readiness-01.png)
+
+*Synthetic Microsoft lab tenant capture (`2026-12-16`): **Microsoft 365 admin center → Copilot → Code → Overview**, showing spending-policy coverage alongside Code readiness toggles (local Code sessions, Work IQ data, GitHub account connection, and automatic approval).*
+
 ## What evidence should exist — and what does it not establish?
 
 - **Observable configuration evidence:** Copilot Code location/sandbox/network policy exports, Cowork spending-policy scope, and declarative agent manifests.

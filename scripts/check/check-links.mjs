@@ -64,6 +64,7 @@ for (const file of docFiles) {
   const withoutCode = body.replace(/```[\s\S]*?```/g, '').replace(/~~~[\s\S]*?~~~/g, '');
 
   for (const m of withoutCode.matchAll(mdLinkRe)) {
+    const isImage = m[1] === '!';
     const href = m[2].trim();
     if (!href || href.startsWith('mailto:')) continue;
 
@@ -112,6 +113,18 @@ for (const file of docFiles) {
       const [pPart, fPart] = href.split('#');
       fragment = fPart || '';
       const cleanPath = pPart.split('?')[0];
+      if (isImage || /\.(png|webp|jpg|jpeg|svg|gif|pdf|json|csv)$/i.test(cleanPath)) {
+        const assetRel = cleanPath.replace(/^\/+/, '');
+        const publicAsset = path.join(ROOT, 'public', assetRel);
+        if (!fs.existsSync(publicAsset)) {
+          failures.push({
+            target: `${rel} -> ${href}`,
+            evidence: `Static asset "public/${assetRel}" does not exist.`,
+            rerun: 'npm run check:links',
+          });
+        }
+        continue;
+      }
       targetPath = cleanPath.startsWith('/')
         ? cleanPath
         : path.posix.resolve(currentRoute, cleanPath);

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "screenshots": [
+    {
+      "file": "public/images/tw-mac-cowork-2026-12-16-spending-01.png",
+      "full_frame_unaltered": true,
+      "synthetic_ga_lab": true,
+      "no_third_party_or_pii": true,
+      "product_name": "Microsoft 365 admin center",
+      "learn_url": "https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance",
+      "captured_date": "2026-12-16",
+      "ui_verified_date": "2026-12-16",
+      "used_in_page": "src/content/docs/workplace/cowork-governance-delta.md"
+    },
+    {
+      "file": "public/images/tw-mac-copilotcode-2026-12-16-readiness-01.png",
+      "full_frame_unaltered": true,
+      "synthetic_ga_lab": true,
+      "no_third_party_or_pii": true,
+      "product_name": "Microsoft 365 admin center",
+      "learn_url": "https://learn.microsoft.com/en-us/copilot/code/code-admin",
+      "captured_date": "2026-12-16",
+      "ui_verified_date": "2026-12-16",
+      "used_in_page": "src/content/docs/workplace/copilot-code-governance.md"
+    },
+    {
+      "file": "public/images/tw-agent365-registry-2026-12-16-ownership-01.png",
+      "full_frame_unaltered": true,
+      "synthetic_ga_lab": true,
+      "no_third_party_or_pii": true,
+      "product_name": "Microsoft 365 admin center",
+      "learn_url": "https://learn.microsoft.com/en-us/microsoft-agent-365/overview",
+      "captured_date": "2026-12-16",
+      "ui_verified_date": "2026-12-16",
+      "used_in_page": "src/content/docs/agents/agent-365-governance.md"
+    }
+  ]
+}

@@ -45,6 +45,10 @@ Microsoft documents this way to re-express a previous allow list as a spending p
 
 Users in the group's scope then have access to Cowork, and users outside every Cowork-selecting policy don't.
 
+![Microsoft 365 admin center — Copilot Cost management Configuration showing Spending policies scoped to All users for Cowork and the highest-limit precedence notice](/images/tw-mac-cowork-2026-12-16-spending-01.png)
+
+*Synthetic Microsoft lab tenant capture (`2026-12-16`): **Microsoft 365 admin center → Copilot → Cost management → Configuration → Spending policies**, showing Cowork access governed by spending-policy scope and the highest-limit precedence rule.*
+
 ## Discoverability
 
 IT admins can control Cowork's discoverability for end users through the discovery setting for AI experiences enabled by usage-based billing. If an admin makes Cowork discoverable but doesn't enable usage-based billing, end users can request access directly in the app, and admins need to review and approve requests based on policy, cost, and compliance.

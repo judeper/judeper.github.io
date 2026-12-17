@@ -31,6 +31,10 @@ Microsoft describes Agent 365 as the observability platform for AI, built on fou
 - **Security:** risk signals from Microsoft Defender, Microsoft Entra, and Microsoft Purview appear in the registry; a risky agent can be blocked.
 - **Business value:** the Agent overview page and cost management show usage and Copilot Credits.
 
+![Microsoft 365 admin center — Agent 365 All agents Registry view showing Total, At risk, Without owners, and Local agents counters alongside Registry, Requests, and Shadow AI tabs](/images/tw-agent365-registry-2026-12-16-ownership-01.png)
+
+*Synthetic Microsoft lab tenant capture (`2026-12-16`): **Microsoft 365 admin center → Agents → All agents (Agent 365)** filtered to Microsoft-published agents, highlighting `Registry`, `Requests`, and `Shadow AI` views plus the `At risk`, `Without owners`, and `Local agents` governance counters.*
+
 ### Availability and licensing
 
 Agent 365 is generally available for the Commercial segment on a per-user basis. The overview page states that Microsoft Agent 365 "works best when using Microsoft E5 as a pre-requisite" and that at least one user must be licensed with a qualifying Microsoft Agent 365 license to enable Agent 365.
